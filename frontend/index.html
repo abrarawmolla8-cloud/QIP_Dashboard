@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -528,6 +528,7 @@ body.qip-sidebar-collapsed nav.tabs { display: none; }
 body:not(.authenticated) > header,
 body:not(.authenticated) > nav.tabs,
 body:not(.authenticated) > main { display:none !important; }
+body.authenticated #qipLoginScreen { display:none !important; }
 #qipLoginScreen {
   min-height:100vh; box-sizing:border-box; display:flex; align-items:center;
   justify-content:center; padding:24px; background:linear-gradient(135deg,#0f2f67,#154cdd);
@@ -581,7 +582,7 @@ body:not(.authenticated) > main { display:none !important; }
       <button type="button" class="qip-sidebar-toggle"
         aria-expanded="true" title="Collapse or expand navigation"
         onclick="document.body.classList.toggle('qip-sidebar-collapsed'); this.setAttribute('aria-expanded', String(!document.body.classList.contains('qip-sidebar-collapsed')))">
-        â˜° Navigation
+        Ã¢ËœÂ° Navigation
       </button>
       <select id="projectSelect" class="proj-select" onchange="switchProject(this.value)"></select>
       <button type="button" class="btn btn-save" id="saveProjectBtn" onclick="manualSaveProject()">Save Project</button>
@@ -607,12 +608,12 @@ body:not(.authenticated) > main { display:none !important; }
 
 <nav class="tabs no-print">
   <div class="tab-list">
-    <button class="tab-btn active" onclick="openTab('tab1', this)">1â€“2. Team &amp; Org</button>
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1Ã¢â‚¬â€œ2. Team &amp; Org</button>
     <button class="tab-btn" onclick="openTab('tab2', this)">3. Problem Prioritization</button>
     <button class="tab-btn" onclick="openTab('tab3', this)">4. Background &amp; Aim</button>
-    <button class="tab-btn" onclick="openTab('tab4', this)">4.1â€“4.2 Fishbone &amp; RCA</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4.1Ã¢â‚¬â€œ4.2 Fishbone &amp; RCA</button>
     <button class="tab-btn" onclick="openTab('tab5', this)">5. Driver &amp; Change Ideas</button>
-    <button class="tab-btn" onclick="openTab('tab6', this)">6â€“7. Measurement &amp; OpDef</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">6Ã¢â‚¬â€œ7. Measurement &amp; OpDef</button>
     <button class="tab-btn" onclick="openTab('tab7', this)">8. PDSA Cycles</button>
     <button class="tab-btn" onclick="openTab('tab8', this)">8.1 Run Chart &amp; Separate Graphs</button>
     <button class="tab-btn" onclick="openTab('tab_spc', this)">8.2 SPC Alone (Workbench)</button>
@@ -688,7 +689,7 @@ body:not(.authenticated) > main { display:none !important; }
   <section id="tab2" class="section-panel">
     <div class="card">
       <div class="card-header">
-        <h2>3. Problem Identification &amp; Scientific Prioritization Matrix (1â€“3 Likert Scale)</h2>
+        <h2>3. Problem Identification &amp; Scientific Prioritization Matrix (1Ã¢â‚¬â€œ3 Likert Scale)</h2>
         <button class="btn-sm no-print" onclick="addProblemRow()">+ Add Problem</button>
       </div>
       <div class="table-wrap">
@@ -698,11 +699,11 @@ body:not(.authenticated) > main { display:none !important; }
               <th style="width:50px" class="center">S.N.</th>
               <th>Identified Problem / Quality Gap</th>
               <th>Baseline Finding / Source</th>
-              <th class="center" style="width:95px">Magnitude (1â€“3)</th>
-              <th class="center" style="width:95px">Feasibility (1â€“3)</th>
-              <th class="center" style="width:90px">Severity (1â€“3)</th>
-              <th class="center" style="width:85px">Cost (1â€“3)</th>
-              <th class="center" style="width:85px">Time (1â€“3)</th>
+              <th class="center" style="width:95px">Magnitude (1Ã¢â‚¬â€œ3)</th>
+              <th class="center" style="width:95px">Feasibility (1Ã¢â‚¬â€œ3)</th>
+              <th class="center" style="width:90px">Severity (1Ã¢â‚¬â€œ3)</th>
+              <th class="center" style="width:85px">Cost (1Ã¢â‚¬â€œ3)</th>
+              <th class="center" style="width:85px">Time (1Ã¢â‚¬â€œ3)</th>
               <th class="center" style="width:95px">Total (/15)</th>
               <th class="center" style="width:75px">Rank</th>
               <th class="center" style="width:140px">Status</th>
@@ -795,7 +796,7 @@ body:not(.authenticated) > main { display:none !important; }
 
     <div class="card">
       <div class="card-header">
-        <h2>4.2 Root Cause Entry &amp; Prioritization Matrix (Impact vs. Ease, 1â€“3 Scale)</h2>
+        <h2>4.2 Root Cause Entry &amp; Prioritization Matrix (Impact vs. Ease, 1Ã¢â‚¬â€œ3 Scale)</h2>
         <button class="btn-sm no-print" onclick="addRcaRow()">+ Add Root Cause</button>
       </div>
       <div class="table-wrap">
@@ -806,8 +807,8 @@ body:not(.authenticated) > main { display:none !important; }
               <th>Fishbone Domain</th>
               <th>Root Cause Description</th>
               <th>Contributing Factor / Verification</th>
-              <th class="center" style="width:105px">Impact (1â€“3)</th>
-              <th class="center" style="width:105px">Ease (1â€“3)</th>
+              <th class="center" style="width:105px">Impact (1Ã¢â‚¬â€œ3)</th>
+              <th class="center" style="width:105px">Ease (1Ã¢â‚¬â€œ3)</th>
               <th class="center" style="width:90px">Total (/6)</th>
               <th class="center" style="width:70px">Rank</th>
               <th class="center" style="width:160px">Quadrant</th>
@@ -845,7 +846,7 @@ body:not(.authenticated) > main { display:none !important; }
 
     <div class="card">
       <div class="card-header">
-        <h2>5.2 Change Idea Prioritization Matrix (1â€“3 Likert Scale; Max = 12)</h2>
+        <h2>5.2 Change Idea Prioritization Matrix (1Ã¢â‚¬â€œ3 Likert Scale; Max = 12)</h2>
         <button class="btn-sm no-print" onclick="addChangeIdeaRow()">+ Add Change Idea</button>
       </div>
       <div class="table-wrap">
@@ -928,7 +929,7 @@ body:not(.authenticated) > main { display:none !important; }
   <section id="tab7" class="section-panel">
     <div class="card">
       <div class="card-header">
-        <h2>8. Planâ€“Doâ€“Studyâ€“Act (PDSA) Iterative Testing Cycles</h2>
+        <h2>8. PlanÃ¢â‚¬â€œDoÃ¢â‚¬â€œStudyÃ¢â‚¬â€œAct (PDSA) Iterative Testing Cycles</h2>
         <button class="btn-sm no-print" onclick="addPdsaCycle()">+ Add PDSA Cycle</button>
       </div>
       <div id="pdsaContainer"></div>
@@ -1036,7 +1037,7 @@ body:not(.authenticated) > main { display:none !important; }
   <section id="tab_spc" class="section-panel">
     <div class="card">
       <div class="card-header">
-        <h2>8.2 SPC Alone â€” Dedicated Statistical Process Control Workbench</h2>
+        <h2>8.2 SPC Alone Ã¢â‚¬â€ Dedicated Statistical Process Control Workbench</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
           <select id="spcStandaloneSource" class="cell-select" style="width:230px" onchange="renderSpcAlone()">
             <option value="outcome">Analyze Active QIP: Outcome Measure</option>
@@ -1045,8 +1046,8 @@ body:not(.authenticated) > main { display:none !important; }
           </select>
           <select id="spcChartType" class="cell-select" style="width:190px" onchange="renderSpcAlone()">
             <option value="run">IHI Run Chart (Median + Runs)</option>
-            <option value="pchart">P-Chart (Proportion Â±3Ïƒ Limits)</option>
-            <option value="xmr">I-MR / XmR Chart (Mean Â±3Ïƒ Limits)</option>
+            <option value="pchart">P-Chart (Proportion Ã‚Â±3ÃÆ’ Limits)</option>
+            <option value="xmr">I-MR / XmR Chart (Mean Ã‚Â±3ÃÆ’ Limits)</option>
           </select>
           <button class="btn-sm" onclick="addStandaloneSpcRow()">+ Add Point</button>
           <button class="btn-sm" onclick="loadSampleStandaloneSpc()">Load Demo Series</button>
@@ -1159,7 +1160,7 @@ body:not(.authenticated) > main { display:none !important; }
         </div>
       </div>
       <p style="margin:0;font-size:0.84rem;color:#475569">
-        This report compiles all sections of your active QIPâ€”Facility Profile, Team, Problem Prioritization, SMART Aim, Root Cause Analysis, Driver Diagram, Family of Measures, PDSA Cycles, Separate Outcome &amp; Process SPC Analytics (Shift, Trend, Astronomical, Too Many/Too Few Runs), and Action Trackerâ€”into a ready-to-submit facility quality report.
+        This report compiles all sections of your active QIPÃ¢â‚¬â€Facility Profile, Team, Problem Prioritization, SMART Aim, Root Cause Analysis, Driver Diagram, Family of Measures, PDSA Cycles, Separate Outcome &amp; Process SPC Analytics (Shift, Trend, Astronomical, Too Many/Too Few Runs), and Action TrackerÃ¢â‚¬â€into a ready-to-submit facility quality report.
       </p>
     </div>
 
@@ -1239,7 +1240,7 @@ function analyzeSpcSeries(points, config) {
       runsStatus = `TOO MANY RUNS (${runCount} >= ${highCrit})`;
       runsFlag = "too_many";
     } else {
-      runsStatus = `Normal Runs (${runCount}; range ${lowCrit + 1}â€“${highCrit - 1})`;
+      runsStatus = `Normal Runs (${runCount}; range ${lowCrit + 1}Ã¢â‚¬â€œ${highCrit - 1})`;
       runsFlag = "normal";
     }
   } else if (nonMedianCount > 0) {
@@ -1487,7 +1488,7 @@ function sampleBirshiwaProject() {
       prediction: "Partograph completeness rises from 40% to 70%.",
       doSummary: "Trained 8/10 (80%) delivery & postnatal midwives across two shifts.",
       studyResults: "Improved familiarity with the 11 elements generated an upward shift.",
-      actDecision: "ADAPT â€” Continue recurring on-job training for rotating staff."
+      actDecision: "ADAPT Ã¢â‚¬â€ Continue recurring on-job training for rotating staff."
     },
     {
       cycle: "PDSA Cycle 2",
@@ -1497,7 +1498,7 @@ function sampleBirshiwaProject() {
       prediction: "100% daily audit coverage, increasing partograph completeness to >90%.",
       doSummary: "Focal person audited every delivery chart daily and gave immediate peer feedback.",
       studyResults: "Sustained upward shift signal (>=6 points above median) reaching 96.7%.",
-      actDecision: "ADOPT â€” Institutionalize daily focal-person auditing into routine MCH operations."
+      actDecision: "ADOPT Ã¢â‚¬â€ Institutionalize daily focal-person auditing into routine MCH operations."
     }
   ];
   p.actions = [
@@ -1787,11 +1788,11 @@ function updateProblemRowDerived(idx) {
     if (rank === 1) badge = `<span class="badge b-green">#1 Selected QIP</span>`;
     else if (rank !== null && rank <= 3) badge = `<span class="badge b-amber">High Priority</span>`;
     else if (rank !== null) badge = `<span class="badge b-red">Deferred</span>`;
-    tr.cells[8].innerHTML = `<strong>${item.total !== null ? item.total + " / 15" : "â€”"}</strong>`;
-    tr.cells[9].innerHTML = `<strong>${rank !== null ? "#" + rank : "â€”"}</strong>`;
+    tr.cells[8].innerHTML = `<strong>${item.total !== null ? item.total + " / 15" : "Ã¢â‚¬â€"}</strong>`;
+    tr.cells[9].innerHTML = `<strong>${rank !== null ? "#" + rank : "Ã¢â‚¬â€"}</strong>`;
     tr.cells[10].innerHTML = badge;
   }
-  renderHorizontalBarChart("problemChartContainer", scored.filter(s => s.name && s.total !== null).map(s => ({ label: s.name, value: s.total, max: 15 })), "Score candidate problems (1â€“3) above to display the prioritization chart.");
+  renderHorizontalBarChart("problemChartContainer", scored.filter(s => s.name && s.total !== null).map(s => ({ label: s.name, value: s.total, max: 15 })), "Score candidate problems (1Ã¢â‚¬â€œ3) above to display the prioritization chart.");
 }
 
 function updateRcaRowDerived(idx) {
@@ -1810,8 +1811,8 @@ function updateRcaRowDerived(idx) {
     if (r.total === 6) quad = `<span class="badge b-green">Quick Win (6/6)</span>`;
     else if (r.total === 5) quad = `<span class="badge b-amber">High Priority (5/6)</span>`;
     else if (r.total !== null) quad = `<span class="badge b-blue">Secondary (${r.total}/6)</span>`;
-    tr.cells[6].innerHTML = `<strong>${r.total !== null ? r.total + "/6" : "â€”"}</strong>`;
-    tr.cells[7].innerHTML = `<strong>${rank !== null ? "#" + rank : "â€”"}</strong>`;
+    tr.cells[6].innerHTML = `<strong>${r.total !== null ? r.total + "/6" : "Ã¢â‚¬â€"}</strong>`;
+    tr.cells[7].innerHTML = `<strong>${rank !== null ? "#" + rank : "Ã¢â‚¬â€"}</strong>`;
     tr.cells[8].innerHTML = quad;
   }
   renderFishboneSvg("fishboneContainer");
@@ -1834,11 +1835,11 @@ function updateChangeRowDerived(idx) {
     else if (rank === 2) seq = `<span class="badge b-blue">2nd &rarr; PDSA Cycle 2</span>`;
     else if (rank === 3) seq = `<span class="badge b-amber">3rd &rarr; PDSA Cycle 3</span>`;
     else if (rank !== null) seq = `<span class="badge b-gray">Subsequent Cycle</span>`;
-    tr.cells[7].innerHTML = `<strong>${c.total !== null ? c.total + "/12" : "â€”"}</strong>`;
-    tr.cells[8].innerHTML = `<strong>${rank !== null ? "#" + rank : "â€”"}</strong>`;
+    tr.cells[7].innerHTML = `<strong>${c.total !== null ? c.total + "/12" : "Ã¢â‚¬â€"}</strong>`;
+    tr.cells[8].innerHTML = `<strong>${rank !== null ? "#" + rank : "Ã¢â‚¬â€"}</strong>`;
     tr.cells[9].innerHTML = seq;
   }
-  renderHorizontalBarChart("changeChartContainer", scored.filter(s => s.idea && s.total !== null).map(s => ({ label: s.idea, value: s.total, max: 12 })), "Score change ideas (1â€“3) above to display the ranking chart.");
+  renderHorizontalBarChart("changeChartContainer", scored.filter(s => s.idea && s.total !== null).map(s => ({ label: s.idea, value: s.total, max: 12 })), "Score change ideas (1Ã¢â‚¬â€œ3) above to display the ranking chart.");
 }
 
 function updateOpDefRowDerived(idx) {
@@ -1846,7 +1847,7 @@ function updateOpDefRowDerived(idx) {
   const tr = document.querySelectorAll("#opDefBody tr")[idx];
   if (tr && o) {
     const aud = Number(o.audited), comp = Number(o.compliant);
-    const pct = (aud > 0 && o.compliant !== "") ? ((comp / aud) * 100).toFixed(1) + "%" : "â€”";
+    const pct = (aud > 0 && o.compliant !== "") ? ((comp / aud) * 100).toFixed(1) + "%" : "Ã¢â‚¬â€";
     tr.cells[6].innerHTML = `<strong>${pct}</strong>`;
   }
 }
@@ -1887,14 +1888,14 @@ function renderProblems() {
         <td><input type="text" value="${esc(item.name)}" oninput="updateArr('problems',${i},'name',this.value)" /></td>
         <td><input type="text" value="${esc(item.source)}" oninput="updateArr('problems',${i},'source',this.value)" /></td>
         ${["mag","feas","sev","cost","time"].map(k => `<td class="center"><input type="number" min="1" max="3" value="${esc(item[k])}" style="text-align:center" oninput="updateArr('problems',${i},'${k}',this.value)" /></td>`).join("")}
-        <td class="center"><strong>${item.total !== null ? item.total + " / 15" : "â€”"}</strong></td>
-        <td class="center"><strong>${rank !== null ? "#" + rank : "â€”"}</strong></td>
+        <td class="center"><strong>${item.total !== null ? item.total + " / 15" : "Ã¢â‚¬â€"}</strong></td>
+        <td class="center"><strong>${rank !== null ? "#" + rank : "Ã¢â‚¬â€"}</strong></td>
         <td class="center">${badge}</td>
         <td class="center no-print"><button class="btn-sm" onclick="removeArr('problems',${i})">&times;</button></td>
       </tr>
     `;
   }).join("");
-  renderHorizontalBarChart("problemChartContainer", scored.filter(s => s.name && s.total !== null).map(s => ({ label: s.name, value: s.total, max: 15 })), "Score candidate problems (1â€“3) above to display the prioritization chart.");
+  renderHorizontalBarChart("problemChartContainer", scored.filter(s => s.name && s.total !== null).map(s => ({ label: s.name, value: s.total, max: 15 })), "Score candidate problems (1Ã¢â‚¬â€œ3) above to display the prioritization chart.");
 }
 function addProblemRow() { currentProject().problems.push({ name: "", source: "", mag: "", feas: "", sev: "", cost: "", time: "" }); saveState(); renderProblems(); }
 
@@ -1908,7 +1909,7 @@ function renderHorizontalBarChart(containerId, items, emptyMsg) {
     const y = 12 + idx * 34;
     const pct = Math.min(1, Math.max(0, d.value / d.max));
     const bw = Math.round(pct * barAreaW);
-    const shortLbl = d.label.length > 46 ? d.label.slice(0, 44) + "â€¦" : d.label;
+    const shortLbl = d.label.length > 46 ? d.label.slice(0, 44) + "Ã¢â‚¬Â¦" : d.label;
     svg += `
       <text x="${labelW - 10}" y="${y + 17}" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">${esc(shortLbl)}</text>
       <rect x="${labelW}" y="${y + 3}" width="${barAreaW}" height="20" rx="4" fill="#E2E8F0" />
@@ -1983,8 +1984,8 @@ function renderRca() {
         <td><input type="text" value="${esc(r.detail)}" oninput="updateArr('rca',${i},'detail',this.value)" /></td>
         <td class="center"><input type="number" min="1" max="3" value="${esc(r.impact)}" style="text-align:center" oninput="updateArr('rca',${i},'impact',this.value)" /></td>
         <td class="center"><input type="number" min="1" max="3" value="${esc(r.ease)}" style="text-align:center" oninput="updateArr('rca',${i},'ease',this.value)" /></td>
-        <td class="center"><strong>${r.total !== null ? r.total + "/6" : "â€”"}</strong></td>
-        <td class="center"><strong>${rank !== null ? "#" + rank : "â€”"}</strong></td>
+        <td class="center"><strong>${r.total !== null ? r.total + "/6" : "Ã¢â‚¬â€"}</strong></td>
+        <td class="center"><strong>${rank !== null ? "#" + rank : "Ã¢â‚¬â€"}</strong></td>
         <td class="center">${quad}</td>
         <td class="center no-print"><button class="btn-sm" onclick="removeArr('rca',${i})">&times;</button></td>
       </tr>
@@ -2008,16 +2009,16 @@ function renderFishboneSvg(targetId) {
       <line x1="40" y1="175" x2="735" y2="175" stroke="#154CDD" stroke-width="4" />
       <rect x="40" y="14" width="220" height="28" rx="6" fill="#154CDD" /><text x="150" y="32" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">STAFF / PEOPLE</text>
       <line x1="150" y1="42" x2="270" y2="175" stroke="#154CDD" stroke-width="2.5" />
-      ${[0,1,2].map(idx => `<text x="44" y="${66 + idx * 24}" font-size="11.5" fill="${byDom["Staff / People"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["Staff / People"][idx]?.cause || "[Add Staff root cause]")).slice(0,36))}</text>`).join("")}
+      ${[0,1,2].map(idx => `<text x="44" y="${66 + idx * 24}" font-size="11.5" fill="${byDom["Staff / People"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("Ã¢â‚¬Â¢ " + (byDom["Staff / People"][idx]?.cause || "[Add Staff root cause]")).slice(0,36))}</text>`).join("")}
       <rect x="365" y="14" width="240" height="28" rx="6" fill="#154CDD" /><text x="485" y="32" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">LEADERSHIP / GOVERNANCE</text>
       <line x1="485" y1="42" x2="605" y2="175" stroke="#154CDD" stroke-width="2.5" />
-      ${[0,1,2].map(idx => `<text x="368" y="${66 + idx * 24}" font-size="11.5" fill="${byDom["Leadership / Governance"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["Leadership / Governance"][idx]?.cause || "[Add Leadership cause]")).slice(0,36))}</text>`).join("")}
+      ${[0,1,2].map(idx => `<text x="368" y="${66 + idx * 24}" font-size="11.5" fill="${byDom["Leadership / Governance"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("Ã¢â‚¬Â¢ " + (byDom["Leadership / Governance"][idx]?.cause || "[Add Leadership cause]")).slice(0,36))}</text>`).join("")}
       <rect x="40" y="308" width="220" height="28" rx="6" fill="#154CDD" /><text x="150" y="326" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">SYSTEM / PROCESS</text>
       <line x1="150" y1="308" x2="270" y2="175" stroke="#154CDD" stroke-width="2.5" />
-      ${[0,1,2].map(idx => `<text x="44" y="${242 + idx * 24}" font-size="11.5" fill="${byDom["System / Process"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["System / Process"][idx]?.cause || "[Add System cause]")).slice(0,36))}</text>`).join("")}
+      ${[0,1,2].map(idx => `<text x="44" y="${242 + idx * 24}" font-size="11.5" fill="${byDom["System / Process"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("Ã¢â‚¬Â¢ " + (byDom["System / Process"][idx]?.cause || "[Add System cause]")).slice(0,36))}</text>`).join("")}
       <rect x="365" y="308" width="240" height="28" rx="6" fill="#154CDD" /><text x="485" y="326" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">EQUIPMENT / SUPPLIES</text>
       <line x1="485" y1="308" x2="605" y2="175" stroke="#154CDD" stroke-width="2.5" />
-      ${[0,1,2].map(idx => `<text x="368" y="${242 + idx * 24}" font-size="11.5" fill="${byDom["Equipment / Supplies"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["Equipment / Supplies"][idx]?.cause || "[Add Equipment cause]")).slice(0,36))}</text>`).join("")}
+      ${[0,1,2].map(idx => `<text x="368" y="${242 + idx * 24}" font-size="11.5" fill="${byDom["Equipment / Supplies"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("Ã¢â‚¬Â¢ " + (byDom["Equipment / Supplies"][idx]?.cause || "[Add Equipment cause]")).slice(0,36))}</text>`).join("")}
       <rect x="745" y="120" width="195" height="110" rx="10" fill="#154CDD" />
       <text x="842" y="152" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">PROBLEM / EFFECT</text>
       <text x="842" y="178" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${esc(effectText.slice(0, 26))}</text>
@@ -2034,9 +2035,9 @@ function renderDriverDiagram() {
   document.getElementById("driverDiagramContainer").innerHTML = `
     <div class="driver-grid">
       <div><div class="drv-col-hdr" style="margin-bottom:8px">SMART AIM</div><div class="drv-aim-card">${esc(getSmartAimSentence())}</div></div>
-      <div><div class="drv-col-hdr" style="margin-bottom:8px">PRIMARY DRIVERS</div>${rows.map(r => `<div class="drv-node"><strong>${esc(r.primary || "â€”")}</strong></div>`).join("")}</div>
-      <div><div class="drv-col-hdr" style="margin-bottom:8px">SECONDARY DRIVERS</div>${rows.map(r => `<div class="drv-node sec">${esc(r.secondary || "â€”")}</div>`).join("")}</div>
-      <div><div class="drv-col-hdr" style="margin-bottom:8px">CHANGE CONCEPTS</div>${rows.map(r => `<div class="drv-node chg">${esc(r.concepts || "â€”")}</div>`).join("")}</div>
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">PRIMARY DRIVERS</div>${rows.map(r => `<div class="drv-node"><strong>${esc(r.primary || "Ã¢â‚¬â€")}</strong></div>`).join("")}</div>
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">SECONDARY DRIVERS</div>${rows.map(r => `<div class="drv-node sec">${esc(r.secondary || "Ã¢â‚¬â€")}</div>`).join("")}</div>
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">CHANGE CONCEPTS</div>${rows.map(r => `<div class="drv-node chg">${esc(r.concepts || "Ã¢â‚¬â€")}</div>`).join("")}</div>
     </div>
   `;
   document.getElementById("driverInputBody").innerHTML = p.drivers.map((d, i) => `
@@ -2071,14 +2072,14 @@ function renderChangeIdeas() {
         <td><input type="text" value="${esc(c.idea)}" oninput="updateArr('changeIdeas',${i},'idea',this.value)" /></td>
         <td><input type="text" value="${esc(c.driver)}" oninput="updateArr('changeIdeas',${i},'driver',this.value)" /></td>
         ${["eff","feas","cost","time"].map(k => `<td class="center"><input type="number" min="1" max="3" value="${esc(c[k])}" style="text-align:center" oninput="updateArr('changeIdeas',${i},'${k}',this.value)" /></td>`).join("")}
-        <td class="center"><strong>${c.total !== null ? c.total + "/12" : "â€”"}</strong></td>
-        <td class="center"><strong>${rank !== null ? "#" + rank : "â€”"}</strong></td>
+        <td class="center"><strong>${c.total !== null ? c.total + "/12" : "Ã¢â‚¬â€"}</strong></td>
+        <td class="center"><strong>${rank !== null ? "#" + rank : "Ã¢â‚¬â€"}</strong></td>
         <td class="center">${seq}</td>
         <td class="center no-print"><button class="btn-sm" onclick="removeArr('changeIdeas',${i})">&times;</button></td>
       </tr>
     `;
   }).join("");
-  renderHorizontalBarChart("changeChartContainer", scored.filter(s => s.idea && s.total !== null).map(s => ({ label: s.idea, value: s.total, max: 12 })), "Score change ideas (1â€“3) above to display the ranking chart.");
+  renderHorizontalBarChart("changeChartContainer", scored.filter(s => s.idea && s.total !== null).map(s => ({ label: s.idea, value: s.total, max: 12 })), "Score change ideas (1Ã¢â‚¬â€œ3) above to display the ranking chart.");
 }
 function addChangeIdeaRow() { currentProject().changeIdeas.push({ idea: "", driver: "", eff: "", feas: "", cost: "", time: "" }); saveState(); renderChangeIdeas(); }
 
@@ -2106,7 +2107,7 @@ function renderOpDefs() {
   const p = currentProject();
   document.getElementById("opDefBody").innerHTML = p.opDefs.map((o, i) => {
     const aud = Number(o.audited), comp = Number(o.compliant);
-    const pct = (aud > 0 && o.compliant !== "") ? ((comp / aud) * 100).toFixed(1) + "%" : "â€”";
+    const pct = (aud > 0 && o.compliant !== "") ? ((comp / aud) * 100).toFixed(1) + "%" : "Ã¢â‚¬â€";
     return `
       <tr>
         <td class="center"><strong>${i + 1}</strong></td>
@@ -2216,12 +2217,12 @@ function refreshRunDerivedAndCharts() {
     if (oPt.signal.includes("SHIFT")) sigBadge = `<span class="badge b-green">${oPt.signal}</span>`;
     else if (oPt.signal.includes("TREND")) sigBadge = `<span class="badge b-blue">${oPt.signal}</span>`;
     else if (oPt.signal.includes("TOO")) sigBadge = `<span class="badge b-red">${oPt.signal}</span>`;
-    const runsBadge = i === 0 ? "â€”" : (outAnalysis.runsFlag === "too_few" ? '<span class="badge b-red">Too Few Runs</span>' : (outAnalysis.runsFlag === "too_many" ? '<span class="badge b-amber">Too Many Runs</span>' : `<span class="badge b-gray">${outAnalysis.runCount} runs</span>`));
+    const runsBadge = i === 0 ? "Ã¢â‚¬â€" : (outAnalysis.runsFlag === "too_few" ? '<span class="badge b-red">Too Few Runs</span>' : (outAnalysis.runsFlag === "too_many" ? '<span class="badge b-amber">Too Many Runs</span>' : `<span class="badge b-gray">${outAnalysis.runCount} runs</span>`));
 
-    tr.cells[4].innerHTML = `<strong>${oPt.value !== null ? oPt.value.toFixed(1) + "%" : "â€”"}</strong>`;
-    tr.cells[7].innerHTML = `<strong style="color:#0D9488">${pPt.value !== null ? pPt.value.toFixed(1) + "%" : "â€”"}</strong>`;
-    tr.cells[9].textContent = i === 0 ? "â€”" : oPt.shiftRun;
-    tr.cells[10].textContent = i === 0 ? "â€”" : oPt.trendRun;
+    tr.cells[4].innerHTML = `<strong>${oPt.value !== null ? oPt.value.toFixed(1) + "%" : "Ã¢â‚¬â€"}</strong>`;
+    tr.cells[7].innerHTML = `<strong style="color:#0D9488">${pPt.value !== null ? pPt.value.toFixed(1) + "%" : "Ã¢â‚¬â€"}</strong>`;
+    tr.cells[9].textContent = i === 0 ? "Ã¢â‚¬â€" : oPt.shiftRun;
+    tr.cells[10].textContent = i === 0 ? "Ã¢â‚¬â€" : oPt.trendRun;
     tr.cells[11].innerHTML = i === 0 ? "Baseline" : (oPt.isAstro ? '<span class="badge b-red">Astronomical!</span>' : "Normal");
     tr.cells[12].innerHTML = runsBadge;
     tr.cells[13].innerHTML = sigBadge;
@@ -2233,13 +2234,13 @@ function refreshRunDerivedAndCharts() {
   document.getElementById("spcKpiRow").innerHTML = `
     <div class="kpi-box">
       <div class="kpi-label">Outcome Rate (Latest)</div>
-      <div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "â€”"}</div>
-      <div class="kpi-sub">Baseline: ${baseRate !== null ? baseRate.toFixed(1) + "%" : "â€”"} | Median: ${outAnalysis.median !== null ? outAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
+      <div class="kpi-sub">Baseline: ${baseRate !== null ? baseRate.toFixed(1) + "%" : "Ã¢â‚¬â€"} | Median: ${outAnalysis.median !== null ? outAnalysis.median.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
     </div>
     <div class="kpi-box" style="border-top-color:#0D9488">
       <div class="kpi-label">Process Rate (Latest)</div>
-      <div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "â€”"}</div>
-      <div class="kpi-sub">Median: ${procAnalysis.median !== null ? procAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
+      <div class="kpi-sub">Median: ${procAnalysis.median !== null ? procAnalysis.median.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
     </div>
     <div class="kpi-box">
       <div class="kpi-label">Shift / Trend / Astronomical</div>
@@ -2263,7 +2264,7 @@ function refreshRunDerivedAndCharts() {
     <strong>IHI 4-Rule Special Cause Summary (Outcome Series):</strong>
     <strong>1. Shift:</strong> ${outAnalysis.maxShift >= spc.shiftRule ? `Detected (${outAnalysis.maxShift} consecutive points favorable to median)` : `Not detected (max ${outAnalysis.maxShift}/${spc.shiftRule})`} &bull;
     <strong>2. Trend:</strong> ${outAnalysis.maxTrend >= spc.trendRule ? `Detected (${outAnalysis.maxTrend} consecutive improving points)` : `Not detected (max ${outAnalysis.maxTrend}/${spc.trendRule})`} &bull;
-    <strong>3. Astronomical Point:</strong> ${outAnalysis.astroCount > 0 ? `${outAnalysis.astroCount} point(s) beyond Â±2.5Ïƒ` : `None`} &bull;
+    <strong>3. Astronomical Point:</strong> ${outAnalysis.astroCount > 0 ? `${outAnalysis.astroCount} point(s) beyond Ã‚Â±2.5ÃÆ’` : `None`} &bull;
     <strong>4. Number of Runs (Too Many / Too Few):</strong> ${esc(outAnalysis.runsStatus)}.
   `;
 }
@@ -2337,7 +2338,7 @@ function renderSingleRunChartSvg(containerId, pts, medVal, targetVal, lineColor,
   svg += `
     <g transform="translate(${padL}, 10)">
       <circle cx="5" cy="5" r="4.5" fill="${lineColor}" /><text x="14" y="9" font-size="10.5" font-weight="700" fill="#0F172A">${esc(seriesTitle)}</text>
-      <line x1="230" y1="5" x2="252" y2="5" stroke="#D97706" stroke-width="2" /><text x="257" y="9" font-size="10.5" font-weight="700" fill="#92400E">Median (${medVal !== null ? medVal.toFixed(1) + "%" : "â€”"})</text>
+      <line x1="230" y1="5" x2="252" y2="5" stroke="#D97706" stroke-width="2" /><text x="257" y="9" font-size="10.5" font-weight="700" fill="#92400E">Median (${medVal !== null ? medVal.toFixed(1) + "%" : "Ã¢â‚¬â€"})</text>
     </g>
   </svg>`;
   container.innerHTML = svg;
@@ -2392,13 +2393,13 @@ function renderRunChart() {
   document.getElementById("spcKpiRow").innerHTML = `
     <div class="kpi-box">
       <div class="kpi-label">Outcome Rate (Latest)</div>
-      <div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "â€”"}</div>
-      <div class="kpi-sub">Baseline: ${baseRate !== null ? baseRate.toFixed(1) + "%" : "â€”"} | Median: ${outAnalysis.median !== null ? outAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
+      <div class="kpi-sub">Baseline: ${baseRate !== null ? baseRate.toFixed(1) + "%" : "Ã¢â‚¬â€"} | Median: ${outAnalysis.median !== null ? outAnalysis.median.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
     </div>
     <div class="kpi-box" style="border-top-color:#0D9488">
       <div class="kpi-label">Process Rate (Latest)</div>
-      <div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "â€”"}</div>
-      <div class="kpi-sub">Median: ${procAnalysis.median !== null ? procAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
+      <div class="kpi-sub">Median: ${procAnalysis.median !== null ? procAnalysis.median.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div>
     </div>
     <div class="kpi-box">
       <div class="kpi-label">Shift / Trend / Astronomical</div>
@@ -2423,7 +2424,7 @@ function renderRunChart() {
     <strong>IHI 4-Rule Special Cause Summary (Outcome Series):</strong>
     <strong>1. Shift:</strong> ${outAnalysis.maxShift >= spc.shiftRule ? `Detected (${outAnalysis.maxShift} consecutive points favorable to median)` : `Not detected (max ${outAnalysis.maxShift}/${spc.shiftRule})`} &bull;
     <strong>2. Trend:</strong> ${outAnalysis.maxTrend >= spc.trendRule ? `Detected (${outAnalysis.maxTrend} consecutive improving points)` : `Not detected (max ${outAnalysis.maxTrend}/${spc.trendRule})`} &bull;
-    <strong>3. Astronomical Point:</strong> ${outAnalysis.astroCount > 0 ? `${outAnalysis.astroCount} point(s) beyond Â±2.5Ïƒ` : `None`} &bull;
+    <strong>3. Astronomical Point:</strong> ${outAnalysis.astroCount > 0 ? `${outAnalysis.astroCount} point(s) beyond Ã‚Â±2.5ÃÆ’` : `None`} &bull;
     <strong>4. Number of Runs (Too Many / Too Few):</strong> ${esc(outAnalysis.runsStatus)}.
   `;
 
@@ -2435,7 +2436,7 @@ function renderRunChart() {
     else if (oPt.signal.includes("TREND")) sigBadge = `<span class="badge b-blue">${oPt.signal}</span>`;
     else if (oPt.signal.includes("TOO")) sigBadge = `<span class="badge b-red">${oPt.signal}</span>`;
 
-    const runsBadge = i === 0 ? "â€”" : (outAnalysis.runsFlag === "too_few" ? '<span class="badge b-red">Too Few Runs</span>' : (outAnalysis.runsFlag === "too_many" ? '<span class="badge b-amber">Too Many Runs</span>' : `<span class="badge b-gray">${outAnalysis.runCount} runs</span>`));
+    const runsBadge = i === 0 ? "Ã¢â‚¬â€" : (outAnalysis.runsFlag === "too_few" ? '<span class="badge b-red">Too Few Runs</span>' : (outAnalysis.runsFlag === "too_many" ? '<span class="badge b-amber">Too Many Runs</span>' : `<span class="badge b-gray">${outAnalysis.runCount} runs</span>`));
 
     return `
       <tr>
@@ -2443,13 +2444,13 @@ function renderRunChart() {
         <td><input type="text" value="${esc(r.stage)}" oninput="updateRunCell(${i},'stage',this.value)" /></td>
         <td class="center"><input type="number" min="0" value="${esc(r.num)}" style="text-align:center" oninput="updateRunCell(${i},'num',this.value)" /></td>
         <td class="center"><input type="number" min="0" value="${esc(r.den)}" style="text-align:center" oninput="updateRunCell(${i},'den',this.value)" /></td>
-        <td class="center"><strong>${oPt.value !== null ? oPt.value.toFixed(1) + "%" : "â€”"}</strong></td>
+        <td class="center"><strong>${oPt.value !== null ? oPt.value.toFixed(1) + "%" : "Ã¢â‚¬â€"}</strong></td>
         <td class="center"><input type="number" min="0" value="${esc(r.procNum)}" style="text-align:center" oninput="updateRunCell(${i},'procNum',this.value)" /></td>
         <td class="center"><input type="number" min="0" value="${esc(r.procDen)}" style="text-align:center" oninput="updateRunCell(${i},'procDen',this.value)" /></td>
-        <td class="center"><strong style="color:#0D9488">${pPt.value !== null ? pPt.value.toFixed(1) + "%" : "â€”"}</strong></td>
+        <td class="center"><strong style="color:#0D9488">${pPt.value !== null ? pPt.value.toFixed(1) + "%" : "Ã¢â‚¬â€"}</strong></td>
         <td class="center"><input type="number" min="0" max="100" step="0.1" value="${esc(r.bal)}" style="text-align:center" oninput="updateRunCell(${i},'bal',this.value)" /></td>
-        <td class="center">${i === 0 ? "â€”" : oPt.shiftRun}</td>
-        <td class="center">${i === 0 ? "â€”" : oPt.trendRun}</td>
+        <td class="center">${i === 0 ? "Ã¢â‚¬â€" : oPt.shiftRun}</td>
+        <td class="center">${i === 0 ? "Ã¢â‚¬â€" : oPt.trendRun}</td>
         <td class="center">${i === 0 ? "Baseline" : (oPt.isAstro ? '<span class="badge b-red">Astronomical!</span>' : "Normal")}</td>
         <td class="center">${runsBadge}</td>
         <td class="center">${sigBadge}</td>
@@ -2623,12 +2624,12 @@ function renderSpcAlone() {
   document.getElementById("spcAloneKpis").innerHTML = `
     <div class="kpi-box">
       <div class="kpi-label">Center Line (${chartType === "run" ? "Median" : "Mean"})</div>
-      <div class="kpi-value">${centerLine !== null ? centerLine.toFixed(1) : "â€”"}</div>
+      <div class="kpi-value">${centerLine !== null ? centerLine.toFixed(1) : "Ã¢â‚¬â€"}</div>
       <div class="kpi-sub">Total valid points: ${analysis.nonMedianCount}</div>
     </div>
     <div class="kpi-box">
-      <div class="kpi-label">Control Limits (Â±3Ïƒ)</div>
-      <div class="kpi-value" style="font-size:1.15rem;margin-top:8px">${lcl !== null ? lcl.toFixed(1) + " â€“ " + ucl.toFixed(1) : "â€”"}</div>
+      <div class="kpi-label">Control Limits (Ã‚Â±3ÃÆ’)</div>
+      <div class="kpi-value" style="font-size:1.15rem;margin-top:8px">${lcl !== null ? lcl.toFixed(1) + " Ã¢â‚¬â€œ " + ucl.toFixed(1) : "Ã¢â‚¬â€"}</div>
       <div class="kpi-sub">LCL to UCL range</div>
     </div>
     <div class="kpi-box">
@@ -2654,7 +2655,7 @@ function renderSpcAlone() {
     <strong>IHI 4 Special-Cause Rules Evaluation:</strong>
     (1) <strong>Shift</strong> (&ge;${sa.shiftRule} consecutive points on favorable side of center line): <strong>${analysis.maxShift >= sa.shiftRule ? "YES (" + analysis.maxShift + ")" : "No (" + analysis.maxShift + ")"}</strong> &bull;
     (2) <strong>Trend</strong> (&ge;${sa.trendRule} consecutive points steadily increasing/decreasing): <strong>${analysis.maxTrend >= sa.trendRule ? "YES (" + analysis.maxTrend + ")" : "No (" + analysis.maxTrend + ")"}</strong> &bull;
-    (3) <strong>Astronomical Point</strong> (outlier beyond Â±2.5Ïƒ/3Ïƒ): <strong>${analysis.astroCount} detected</strong> &bull;
+    (3) <strong>Astronomical Point</strong> (outlier beyond Ã‚Â±2.5ÃÆ’/3ÃÆ’): <strong>${analysis.astroCount} detected</strong> &bull;
     (4) <strong>Too Many or Too Few Runs</strong> (oscillation vs clustering around median): <strong>${esc(analysis.runsStatus)}</strong>.
   `;
 
@@ -2668,9 +2669,9 @@ function renderSpcAlone() {
           <td><input type="text" value="${esc(r.phase)}" oninput="updateStandaloneCell(${i},'phase',this.value)" /></td>
           <td class="center"><input type="number" value="${esc(r.num)}" style="text-align:center" oninput="updateStandaloneCell(${i},'num',this.value)" /></td>
           <td class="center"><input type="number" value="${esc(r.den)}" style="text-align:center" oninput="updateStandaloneCell(${i},'den',this.value)" /></td>
-          <td class="center"><strong>${pt.value !== null ? pt.value.toFixed(1) : "â€”"}</strong></td>
-          <td class="center">${centerLine !== null ? centerLine.toFixed(1) : "â€”"}</td>
-          <td class="center">${lcl !== null ? lcl.toFixed(1) + " / " + ucl.toFixed(1) : "â€”"}</td>
+          <td class="center"><strong>${pt.value !== null ? pt.value.toFixed(1) : "Ã¢â‚¬â€"}</strong></td>
+          <td class="center">${centerLine !== null ? centerLine.toFixed(1) : "Ã¢â‚¬â€"}</td>
+          <td class="center">${lcl !== null ? lcl.toFixed(1) + " / " + ucl.toFixed(1) : "Ã¢â‚¬â€"}</td>
           <td class="center">${pt.shiftRun}</td>
           <td class="center">${pt.trendRun}</td>
           <td class="center">${pt.isAstro ? '<span class="badge b-red">Yes</span>' : 'No'}</td>
@@ -2736,7 +2737,7 @@ function renderSpcAlone() {
   svg += `
     <g transform="translate(${padL}, 10)">
       <circle cx="6" cy="6" r="5" fill="#154CDD" /><text x="16" y="10" font-size="11" font-weight="700" fill="#0F172A">${esc(sa.title || "SPC Series")}</text>
-      <line x1="270" y1="6" x2="294" y2="6" stroke="#D97706" stroke-width="2.5" /><text x="300" y="10" font-size="11" font-weight="700" fill="#92400E">Center Line (${centerLine !== null ? centerLine.toFixed(1) : "â€”"})</text>
+      <line x1="270" y1="6" x2="294" y2="6" stroke="#D97706" stroke-width="2.5" /><text x="300" y="10" font-size="11" font-weight="700" fill="#92400E">Center Line (${centerLine !== null ? centerLine.toFixed(1) : "Ã¢â‚¬â€"})</text>
     </g>
   </svg>`;
   box.innerHTML = svg;
@@ -2811,16 +2812,16 @@ function renderReportModule() {
     </div>
 
     <div class="grid-4" style="margin-bottom:20px">
-      <div class="kpi-box"><div class="kpi-label">Baseline Outcome</div><div class="kpi-value">${baseVal !== null ? baseVal.toFixed(1) + "%" : "â€”"}</div></div>
-      <div class="kpi-box"><div class="kpi-label">Latest Outcome</div><div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "â€”"}</div></div>
-      <div class="kpi-box"><div class="kpi-label">Latest Process Rate</div><div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "â€”"}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Baseline Outcome</div><div class="kpi-value">${baseVal !== null ? baseVal.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Latest Outcome</div><div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Latest Process Rate</div><div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "Ã¢â‚¬â€"}</div></div>
       <div class="kpi-box"><div class="kpi-label">Actions Completed</div><div class="kpi-value">${doneActions} / ${(p.actions || []).length}</div></div>
     </div>
 
     <div class="report-sec">
       <h3>1. Facility Profile &amp; QI Team</h3>
-      <p><strong>Facility:</strong> ${esc(p.org.name || "â€”")} | <strong>Location:</strong> ${esc(p.org.location || "â€”")} | <strong>Catchment:</strong> ${esc(p.org.catchment || "â€”")}</p>
-      <p><strong>Service Scope &amp; Volume:</strong> ${esc(p.org.scope || "â€”")} (${esc(p.org.volume || "â€”")})</p>
+      <p><strong>Facility:</strong> ${esc(p.org.name || "Ã¢â‚¬â€")} | <strong>Location:</strong> ${esc(p.org.location || "Ã¢â‚¬â€")} | <strong>Catchment:</strong> ${esc(p.org.catchment || "Ã¢â‚¬â€")}</p>
+      <p><strong>Service Scope &amp; Volume:</strong> ${esc(p.org.scope || "Ã¢â‚¬â€")} (${esc(p.org.volume || "Ã¢â‚¬â€")})</p>
       <table>
         <thead><tr><th>#</th><th>Name</th><th>Profession</th><th>Position</th><th>QI Role</th><th>Responsibilities</th></tr></thead>
         <tbody>
@@ -2868,10 +2869,10 @@ function renderReportModule() {
     <div class="report-sec">
       <h3>6. Statistical Process Control (SPC) Summary &amp; Time-Series Data</h3>
       <div class="spc-rule-callout" style="margin-bottom:12px">
-        <strong>Outcome SPC Diagnostics:</strong> Median = ${outAn.median !== null ? outAn.median.toFixed(1) + "%" : "â€”"} |
+        <strong>Outcome SPC Diagnostics:</strong> Median = ${outAn.median !== null ? outAn.median.toFixed(1) + "%" : "Ã¢â‚¬â€"} |
         Max Shift = ${outAn.maxShift} | Max Trend = ${outAn.maxTrend} | Astronomical Points = ${outAn.astroCount} |
         Runs Test = <strong>${esc(outAn.runsStatus)}</strong>.<br/>
-        <strong>Process SPC Diagnostics:</strong> Median = ${procAn.median !== null ? procAn.median.toFixed(1) + "%" : "â€”"} |
+        <strong>Process SPC Diagnostics:</strong> Median = ${procAn.median !== null ? procAn.median.toFixed(1) + "%" : "Ã¢â‚¬â€"} |
         Max Shift = ${procAn.maxShift} | Max Trend = ${procAn.maxTrend} | Runs Test = <strong>${esc(procAn.runsStatus)}</strong>.
       </div>
       <table>
@@ -2881,11 +2882,11 @@ function renderReportModule() {
             <tr>
               <td>${esc(r.period)}</td>
               <td>${esc(r.stage)}</td>
-              <td><strong>${outAn.points[i].value !== null ? outAn.points[i].value.toFixed(1) + "%" : "â€”"}</strong></td>
-              <td>${procAn.points[i].value !== null ? procAn.points[i].value.toFixed(1) + "%" : "â€”"}</td>
-              <td>${r.bal !== "" ? r.bal + "%" : "â€”"}</td>
-              <td>${i === 0 ? "â€”" : outAn.points[i].shiftRun}</td>
-              <td>${i === 0 ? "â€”" : outAn.points[i].trendRun}</td>
+              <td><strong>${outAn.points[i].value !== null ? outAn.points[i].value.toFixed(1) + "%" : "Ã¢â‚¬â€"}</strong></td>
+              <td>${procAn.points[i].value !== null ? procAn.points[i].value.toFixed(1) + "%" : "Ã¢â‚¬â€"}</td>
+              <td>${r.bal !== "" ? r.bal + "%" : "Ã¢â‚¬â€"}</td>
+              <td>${i === 0 ? "Ã¢â‚¬â€" : outAn.points[i].shiftRun}</td>
+              <td>${i === 0 ? "Ã¢â‚¬â€" : outAn.points[i].trendRun}</td>
               <td>${esc(outAn.points[i].signal)}</td>
             </tr>
           `).join("")}
@@ -2946,7 +2947,7 @@ async function qipApiGet(url) {
   }
 
   if (!response.ok) {
-    throw new Error("API request failed: HTTP " + response.status + " â€” " + url);
+    throw new Error("API request failed: HTTP " + response.status + " Ã¢â‚¬â€ " + url);
   }
 
   return response.json();
@@ -3075,7 +3076,7 @@ async function loadBackendProjectsReadOnly() {
     renderAll();
 
     updateSaveBadge(
-      "Backend connected â€¢ Read only",
+      "Backend connected Ã¢â‚¬Â¢ Read only",
       false
     );
 
@@ -3095,7 +3096,7 @@ async function loadBackendProjectsReadOnly() {
     });
 
   } catch (error) {
-    updateSaveBadge("Backend unavailable â€¢ Local mode", true);
+    updateSaveBadge("Backend unavailable Ã¢â‚¬Â¢ Local mode", true);
     console.error("QIP backend connection failed:", error);
   }
 }
@@ -3104,7 +3105,7 @@ async function loadBackendProjectsReadOnly() {
 
 function renderProjectSelector() {
   const sel = document.getElementById("projectSelect");
-  sel.innerHTML = state.projects.map(p => `<option value="${esc(p.id)}" ${p.id === state.activeId ? "selected" : ""}>${esc(p.title)}${p._backendProjectId ? " â€” DB #" + p._backendProjectId : ""}</option>`).join("");
+  sel.innerHTML = state.projects.map(p => `<option value="${esc(p.id)}" ${p.id === state.activeId ? "selected" : ""}>${esc(p.title)}${p._backendProjectId ? " Ã¢â‚¬â€ DB #" + p._backendProjectId : ""}</option>`).join("");
   const cur = currentProject();
   document.getElementById("headerSubtitle").textContent = "";
 }
@@ -3230,7 +3231,7 @@ function qipShowLogin(message) {
 function qipShowDashboard(user) {
   document.body.classList.add("authenticated");
   const label = document.getElementById("qipAuthUser");
-  if (label) label.textContent = user.username + " • " + user.role;
+  if (label) label.textContent = user.username + " â€¢ " + user.role;
 }
 
 async function qipGetCurrentUser(token) {
@@ -3299,3 +3300,4 @@ document.getElementById("qipLoginForm").addEventListener("submit", qipLogin);
 </script>
 </body>
 </html>
+
