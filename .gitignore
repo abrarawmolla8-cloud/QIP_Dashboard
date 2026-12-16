@@ -125,3 +125,37 @@ dist
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# QIP Dashboard local security and recovery exclusions
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+venv/
+.venv/
+__pycache__/
+node_modules/
+dist/
+.vscode/
+**/backup*/
+**/*backup*/
+**/*_backup*/
+*.bak
+*.old
+backend/*before*.py
+backend/*before*.bak
+frontend/src/*before*
+frontend/index_before_*.html
+frontend/public/Universal_QIP.html
+.gitignore.local-save
+app_first120.txt
+
+# Additional root and frontend recovery-file exclusions
+backup_*
+*_backup*
+*backup*
+frontend/src/*.backup
+frontend/src/*backup*

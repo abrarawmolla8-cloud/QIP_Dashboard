@@ -1,0 +1,3296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quality Improvement Project (QIP) Dashboard</title>
+<style>
+  :root {
+    --primary: #154CDD;
+    --primary-med: #154CDD;
+    --teal: #0D9488;
+    --teal-soft: #F0FDF4;
+    --accent-soft: #E2E8F0;
+    --cream: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #0F172A;
+    --muted: #475569;
+    --green-bg: #154CDD;
+    --green-fg: #FFFFFF;
+    --amber-bg: #FEF3C7;
+    --amber-fg: #92400E;
+    --red-bg: #FEE2E2;
+    --red-fg: #991B1B;
+    --blue-bg: #DBEAFE;
+    --blue-fg: #1E40AF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #F8FAFC;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: #154CDD;
+    color: #FFFFFF;
+    padding: 16px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 1420px;
+    margin: 0 auto;
+  }
+  .header-title h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .header-title p {
+    margin: 3px 0 0;
+    font-size: 0.83rem;
+    color: #E0E7FF;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  select, button {
+    font-family: inherit;
+    font-size: 0.83rem;
+    border-radius: 6px;
+    padding: 6px 11px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  select.proj-select {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-weight: 600;
+    min-width: 220px;
+  }
+  select.proj-select option {
+    color: var(--text);
+    background: #fff;
+  }
+  .btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.24); }
+  .btn-primary {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #154CDD;
+  }
+  .btn-primary:hover { background: #E2E8F0; }
+  .btn-save {
+    background: #15803D;
+    border-color: #15803D;
+    color: #FFFFFF;
+  }
+  .btn-save:hover { background: #166534; }
+  .btn-danger {
+    background: #B91C1C;
+    border-color: #B91C1C;
+    color: #fff;
+  }
+  .btn-danger:hover { background: #991B1B; }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.79rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .btn-sm:hover { background: #154CDD; border-color: #154CDD; color: #FFFFFF; }
+  .save-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    color: #FFFFFF;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  nav.tabs {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 26px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    overflow-x: auto;
+  }
+  .tab-list {
+    display: flex;
+    gap: 3px;
+    max-width: 1420px;
+    margin: 0 auto;
+    white-space: nowrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 11px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .tab-btn:hover { color: #154CDD; background: #EFF6FF; }
+  .tab-btn.active {
+    background: #154CDD;
+    color: #FFFFFF;
+    border-bottom-color: #0D9488;
+  }
+
+  main {
+    max-width: 1420px;
+    margin: 20px auto;
+    padding: 0 26px 48px;
+  }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-soft);
+  }
+  .card-header h2 {
+    margin: 0;
+    font-size: 1.03rem;
+    color: var(--primary);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .b-green { background: #154CDD; color: #FFFFFF; }
+  .b-emerald { background: #DCFCE7; color: #166534; }
+  .b-amber { background: #FEF3C7; color: #92400E; }
+  .b-red { background: #FEE2E2; color: #991B1B; }
+  .b-blue { background: #DBEAFE; color: #1E40AF; }
+  .b-gray { background: #E2E8F0; color: #334155; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid #154CDD;
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+  .kpi-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .kpi-value {
+    font-size: 1.48rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 4px;
+  }
+  .kpi-sub {
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  input[type="text"], input[type="number"], input[type="date"], textarea, select.cell-select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+  input:focus, textarea:focus, select.cell-select:focus {
+    outline: none;
+    border-color: #154CDD;
+    box-shadow: 0 0 0 2px rgba(21,76,221,0.15);
+  }
+  textarea { resize: vertical; min-height: 60px; }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  th {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 9px;
+    border: 1px solid #DBEAFE;
+  }
+  th.center, td.center { text-align: center; }
+  td {
+    padding: 6px 8px;
+    border: 1px solid #E2E8F0;
+    vertical-align: middle;
+  }
+
+  .smart-aim-banner {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-left: 5px solid #154CDD;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 12px;
+  }
+
+  .diagram-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  .driver-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr 1.3fr 1.6fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .drv-col-hdr {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .drv-aim-card {
+    background: #EFF6FF;
+    border: 2px solid #154CDD;
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.87rem;
+    color: var(--primary);
+  }
+  .drv-node {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid #154CDD;
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+  }
+  .drv-node.sec { border-left-color: #0D9488; }
+  .drv-node.chg { border-left-color: #D97706; background: #FFFBEB; }
+
+  /* REPORT MODULE STYLING */
+  .report-sheet {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 28px 32px;
+    max-width: 1050px;
+    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  .report-banner {
+    background: #154CDD;
+    color: #FFFFFF;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .report-banner h2 { margin: 0 0 6px; font-size: 1.35rem; color: #FFFFFF; }
+  .report-banner p { margin: 0; font-size: 0.88rem; color: #E0E7FF; }
+  .report-sec { margin-bottom: 22px; }
+  .report-sec h3 {
+    margin: 0 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #154CDD;
+    color: #154CDD;
+    font-size: 1.02rem;
+  }
+  .spc-rule-callout {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #0D9488;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    color: #334155;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .driver-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header, nav.tabs, .no-print { display: none !important; }
+    .section-panel { display: none !important; }
+    .section-panel.active { display: block !important; }
+    body { background: #fff; }
+    .card, .report-sheet { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+<style id="qip-sidebar-layout-v1">
+body {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100vh;
+  align-items: start;
+}
+body > header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  position: relative;
+  z-index: 30;
+}
+header .header-top { max-width: none; }
+nav.tabs {
+  grid-column: 1;
+  grid-row: 2;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 100px);
+  min-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 10px;
+  background: #fff;
+  border-right: 1px solid #CBD5E1;
+  border-bottom: none;
+  z-index: 20;
+}
+nav.tabs::before {
+  content: "WORKSPACE";
+  display: block;
+  padding: 6px 12px 13px;
+  color: #64748B;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: none;
+  margin: 0;
+  white-space: normal;
+}
+.tab-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-bottom: none;
+  border-radius: 7px;
+  font-size: .84rem;
+  line-height: 1.35;
+  color: #475569;
+  background: transparent;
+}
+.tab-btn:hover { color: #154CDD; background: #EFF6FF; }
+.tab-btn.active {
+  color: #fff;
+  background: #154CDD;
+  border-left: 3px solid #0D9488;
+  border-bottom: none;
+}
+body > main {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 25px clamp(16px, 2.5vw, 40px) 50px;
+}
+body.qip-sidebar-collapsed {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+body.qip-sidebar-collapsed nav.tabs { display: none; }
+.qip-sidebar-toggle {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: .84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.qip-sidebar-toggle:hover { background: rgba(255,255,255,.28); }
+
+@media (max-width: 950px) {
+  body { grid-template-columns: 225px minmax(0,1fr); }
+  body.qip-sidebar-collapsed { grid-template-columns: 0 minmax(0,1fr); }
+  body > main { padding: 20px 15px 40px; }
+  header { padding: 14px 16px; }
+}
+@media (max-width: 680px) {
+  body, body.qip-sidebar-collapsed {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto minmax(0,1fr);
+  }
+  body > header { grid-column: 1; grid-row: 1; }
+  nav.tabs {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    height: auto;
+    min-height: 0;
+    max-height: 250px;
+    padding: 8px;
+    overflow-y: auto;
+    border-right: none;
+    border-bottom: 1px solid #CBD5E1;
+  }
+  nav.tabs::before { padding: 5px 8px 8px; }
+  .tab-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px;
+  }
+  .tab-btn { padding: 8px; font-size: .75rem; }
+  body > main {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 16px 10px 35px;
+  }
+  body.qip-sidebar-collapsed nav.tabs { display: none; }
+  .qip-sidebar-toggle { font-size: .76rem; }
+}
+</style>
+<style id="qip-auth-styles">
+body:not(.authenticated) > header,
+body:not(.authenticated) > nav.tabs,
+body:not(.authenticated) > main { display:none !important; }
+#qipLoginScreen {
+  min-height:100vh; box-sizing:border-box; display:flex; align-items:center;
+  justify-content:center; padding:24px; background:linear-gradient(135deg,#0f2f67,#154cdd);
+  font-family:Arial,sans-serif;
+}
+#qipLoginCard {
+  width:100%; max-width:420px; box-sizing:border-box; padding:34px;
+  border-radius:16px; background:#fff; box-shadow:0 18px 55px rgba(0,0,0,.22);
+}
+#qipLoginCard h2 { margin:0 0 8px; color:#153b75; }
+#qipLoginCard p { color:#64748b; line-height:1.5; }
+#qipLoginCard label { display:block; margin:16px 0 6px; font-weight:700; color:#334155; }
+#qipLoginCard input {
+  width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1;
+  border-radius:7px; font-size:1rem;
+}
+#qipLoginButton {
+  width:100%; margin-top:22px; padding:12px; border:0; border-radius:7px;
+  color:#fff; background:#154cdd; font-weight:700; font-size:1rem; cursor:pointer;
+}
+#qipLoginButton:disabled { opacity:.65; cursor:wait; }
+#qipLoginError { color:#b91c1c !important; min-height:20px; font-size:.9rem; }
+#qipAuthUser { color:#fff; font-size:.82rem; font-weight:700; }
+#qipLogoutButton { padding:7px 10px; border:1px solid #fff; border-radius:6px; color:#fff; background:transparent; cursor:pointer; }
+@media(max-width:680px) { #qipLoginCard { padding:24px; } }
+</style>
+</head>
+<body>
+<div id="qipLoginScreen">
+  <form id="qipLoginForm" autocomplete="on">
+    <div id="qipLoginCard">
+      <h2>QIP Dashboard</h2>
+      <p>Sign in with your authorized account to access the Quality Improvement Project workspace.</p>
+      <label for="qipUsername">Username</label>
+      <input id="qipUsername" name="username" type="text" autocomplete="username" required>
+      <label for="qipPassword">Password</label>
+      <input id="qipPassword" name="password" type="password" autocomplete="current-password" required>
+      <button id="qipLoginButton" type="submit">Sign in</button>
+      <p id="qipLoginError" role="alert"></p>
+    </div>
+  </form>
+</div>
+
+<header class="no-print">
+  <div class="header-top">
+    <div class="header-title">
+      <h1>Quality Improvement Project (QIP) Dashboard</h1>
+      <p id="headerSubtitle"></p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="qip-sidebar-toggle"
+        aria-expanded="true" title="Collapse or expand navigation"
+        onclick="document.body.classList.toggle('qip-sidebar-collapsed'); this.setAttribute('aria-expanded', String(!document.body.classList.contains('qip-sidebar-collapsed')))">
+        â˜° Navigation
+      </button>
+      <select id="projectSelect" class="proj-select" onchange="switchProject(this.value)"></select>
+      <button type="button" class="btn btn-save" id="saveProjectBtn" onclick="manualSaveProject()">Save Project</button>
+      <span id="saveStatusBadge" class="save-status">Saved</span>
+      <span id="qipAuthUser" aria-live="polite"></span>
+      <button type="button" id="qipLogoutButton" onclick="qipLogout()">Log out</button>
+      <button type="button" class="btn btn-primary" onclick="createNewBlankProject()">+ New Blank QIP</button>
+      <button type="button" class="btn" onclick="loadSampleProject()">Load Sample Demo</button>
+      <button type="button" class="btn" onclick="backupAllData()">Backup All</button>
+      <button type="button" class="btn" onclick="document.getElementById('restoreBackupFile').click()">Restore Backup</button>
+      <button type="button" class="btn" onclick="exportJSON()">Export JSON</button>
+      <button type="button" class="btn" onclick="document.getElementById('importFile').click()">Import JSON</button>
+      <button type="button" class="btn" id="exportCsvBtn">Export CSV</button>
+      <button type="button" class="btn" id="importCsvBtn">Import CSV</button>
+      <input type="file" id="restoreBackupFile" accept=".json,application/json" style="display:none" onchange="restoreAllData(event)" />
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <input type="file" id="importCsvFile" accept=".csv,text/csv" style="display:none" />
+      <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
+      <button type="button" class="btn btn-danger" onclick="clearCurrentProject()">Clear All</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs no-print">
+  <div class="tab-list">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1â€“2. Team &amp; Org</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">3. Problem Prioritization</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">4. Background &amp; Aim</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4.1â€“4.2 Fishbone &amp; RCA</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">5. Driver &amp; Change Ideas</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">6â€“7. Measurement &amp; OpDef</button>
+    <button class="tab-btn" onclick="openTab('tab7', this)">8. PDSA Cycles</button>
+    <button class="tab-btn" onclick="openTab('tab8', this)">8.1 Run Chart &amp; Separate Graphs</button>
+    <button class="tab-btn" onclick="openTab('tab_spc', this)">8.2 SPC Alone (Workbench)</button>
+    <button class="tab-btn" onclick="openTab('tab9', this)">9. Action Tracker</button>
+    <button class="tab-btn" onclick="openTab('tab_report', this)">10. Report Module</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: 1-2. TEAM & ORG -->
+  <section id="tab1" class="section-panel active">
+    <div class="card">
+      <div class="card-header">
+        <h2>1. Quality Improvement Team Composition</h2>
+        <button class="btn-sm no-print" onclick="addTeamRow()">+ Add Member</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:55px" class="center">S.N.</th>
+              <th>Full Name</th>
+              <th>Profession</th>
+              <th>Position in Facility</th>
+              <th>Position in QI Team</th>
+              <th>Assigned QIP Responsibilities</th>
+              <th style="width:60px" class="center no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="teamBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>2. Introduction &amp; Organizational Description</h2>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Facility / Hospital Name</label>
+          <input type="text" id="orgName" placeholder="e.g., St. Gebriel Health Center / Birshiwa Primary Hospital" oninput="updateField('org','name',this.value)" />
+        </div>
+        <div>
+          <label class="field-label">Region / Zone / Woreda / Location</label>
+          <input type="text" id="orgLocation" placeholder="e.g., Gondar, Amhara Region, Ethiopia" oninput="updateField('org','location',this.value)" />
+        </div>
+        <div>
+          <label class="field-label">Catchment Population &amp; Referral Role</label>
+          <input type="text" id="orgCatchment" placeholder="e.g., Serves >60,000 catchment population" oninput="updateField('org','catchment',this.value)" />
+        </div>
+        <div>
+          <label class="field-label">Clinical Departments &amp; Service Scope</label>
+          <input type="text" id="orgScope" placeholder="e.g., OPD, MCH, Labor & Delivery, Inpatient, Emergency, Lab" oninput="updateField('org','scope',this.value)" />
+        </div>
+        <div>
+          <label class="field-label">Staffing Profile (Total &amp; Target Unit)</label>
+          <input type="text" id="orgStaff" placeholder="e.g., 120 staff including 12 midwives and 2 IESOs" oninput="updateField('org','staff',this.value)" />
+        </div>
+        <div>
+          <label class="field-label">Annual / Monthly Service Volume</label>
+          <input type="text" id="orgVolume" placeholder="e.g., >1,250 skilled deliveries annually" oninput="updateField('org','volume',this.value)" />
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <label class="field-label">Quality Unit Governance &amp; Organizational Mission</label>
+        <textarea id="orgMission" placeholder="Describe quality unit governance and organizational mission..." oninput="updateField('org','mission',this.value)"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 3. PROBLEM IDENTIFICATION & PRIORITIZATION -->
+  <section id="tab2" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>3. Problem Identification &amp; Scientific Prioritization Matrix (1â€“3 Likert Scale)</h2>
+        <button class="btn-sm no-print" onclick="addProblemRow()">+ Add Problem</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50px" class="center">S.N.</th>
+              <th>Identified Problem / Quality Gap</th>
+              <th>Baseline Finding / Source</th>
+              <th class="center" style="width:95px">Magnitude (1â€“3)</th>
+              <th class="center" style="width:95px">Feasibility (1â€“3)</th>
+              <th class="center" style="width:90px">Severity (1â€“3)</th>
+              <th class="center" style="width:85px">Cost (1â€“3)</th>
+              <th class="center" style="width:85px">Time (1â€“3)</th>
+              <th class="center" style="width:95px">Total (/15)</th>
+              <th class="center" style="width:75px">Rank</th>
+              <th class="center" style="width:140px">Status</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="problemBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Live Problem Prioritization Chart (Auto-Displays Ranked Scores)</h2>
+      </div>
+      <div class="diagram-box" id="problemChartContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 4. BACKGROUND, PROBLEM & SMART AIM -->
+  <section id="tab3" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>4.1 Literature &amp; Comparative Benchmarking</h2>
+        <button class="btn-sm no-print" onclick="addLitRow()">+ Add Benchmark</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Study / Facility Benchmark</th>
+              <th>Setting / Country</th>
+              <th>Reported Rate</th>
+              <th>Key Determinants / Barriers</th>
+              <th>Relevance to Current QIP</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="litBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>4.2 Problem Statement &amp; 4.3 SMART Aim Statement Builder</h2>
+      </div>
+      <div style="margin-bottom:12px">
+        <label class="field-label">Problem Statement (Baseline Gap, Timeframe &amp; Clinical Impact)</label>
+        <textarea id="problemStatement" placeholder="Describe the baseline performance gap, audit period, standard target, and patient safety impact..." oninput="updateField('aim','problemStatement',this.value)"></textarea>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Target Indicator Name</label>
+          <input type="text" id="aimIndicator" placeholder="e.g., Partograph completeness / Contraceptive acceptance rate" oninput="updateAim()" />
+        </div>
+        <div>
+          <label class="field-label">Target Population / Clinical Unit</label>
+          <input type="text" id="aimPopulation" placeholder="e.g., mothers delivering in Labor & Delivery Ward" oninput="updateAim()" />
+        </div>
+        <div>
+          <label class="field-label">Baseline Rate (%)</label>
+          <input type="number" id="aimBaseline" min="0" max="100" step="0.1" placeholder="e.g., 40" oninput="updateAim()" />
+        </div>
+        <div>
+          <label class="field-label">Target Goal (%)</label>
+          <input type="number" id="aimTarget" min="0" max="100" step="0.1" placeholder="e.g., 100" oninput="updateAim()" />
+        </div>
+        <div>
+          <label class="field-label">Start Date</label>
+          <input type="text" id="aimStart" placeholder="e.g., 20/07/2012 E.C. or Nov 1, 2026" oninput="updateAim()" />
+        </div>
+        <div>
+          <label class="field-label">End Date</label>
+          <input type="text" id="aimEnd" placeholder="e.g., 30/10/2012 E.C. or Jan 31, 2027" oninput="updateAim()" />
+        </div>
+      </div>
+      <div class="smart-aim-banner" id="smartAimPreview"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 4.1-4.2 FISHBONE DIAGRAM & ROOT CAUSE MATRIX -->
+  <section id="tab4" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>4.1 Visual Fishbone (Ishikawa) Cause-and-Effect Diagram</h2>
+      </div>
+      <div class="diagram-box" id="fishboneContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>4.2 Root Cause Entry &amp; Prioritization Matrix (Impact vs. Ease, 1â€“3 Scale)</h2>
+        <button class="btn-sm no-print" onclick="addRcaRow()">+ Add Root Cause</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50px" class="center">S.N.</th>
+              <th>Fishbone Domain</th>
+              <th>Root Cause Description</th>
+              <th>Contributing Factor / Verification</th>
+              <th class="center" style="width:105px">Impact (1â€“3)</th>
+              <th class="center" style="width:105px">Ease (1â€“3)</th>
+              <th class="center" style="width:90px">Total (/6)</th>
+              <th class="center" style="width:70px">Rank</th>
+              <th class="center" style="width:160px">Quadrant</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="rcaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 5. DRIVER DIAGRAM & CHANGE IDEAS -->
+  <section id="tab5" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>5.1 Visual Driver Diagram (SMART Aim &rarr; Primary &rarr; Secondary &rarr; Change Ideas)</h2>
+        <button class="btn-sm no-print" onclick="addDriverRow()">+ Add Driver Branch</button>
+      </div>
+      <div id="driverDiagramContainer"></div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>Primary Driver</th>
+              <th>Secondary Driver</th>
+              <th>Linked Change Concepts</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="driverInputBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>5.2 Change Idea Prioritization Matrix (1â€“3 Likert Scale; Max = 12)</h2>
+        <button class="btn-sm no-print" onclick="addChangeIdeaRow()">+ Add Change Idea</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50px" class="center">S.N.</th>
+              <th>Generated Change Idea</th>
+              <th>Linked Primary Driver</th>
+              <th class="center" style="width:100px">Effectiveness</th>
+              <th class="center" style="width:95px">Feasibility</th>
+              <th class="center" style="width:85px">Cost</th>
+              <th class="center" style="width:85px">Time</th>
+              <th class="center" style="width:90px">Total (/12)</th>
+              <th class="center" style="width:70px">Rank</th>
+              <th class="center" style="width:155px">PDSA Sequence</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="changeBody"></tbody>
+        </table>
+      </div>
+      <div class="diagram-box" style="margin-top:16px" id="changeChartContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: 6-7. MEASUREMENT & OPERATIONAL DEFINITIONS -->
+  <section id="tab6" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>6. Family of Measures Matrix (6.1 Aim, 6.2 Outcome, 6.3 Change Ideas, 6.4 Process, 6.5 Balancing)</h2>
+        <button class="btn-sm no-print" onclick="addMeasureRow()">+ Add Measure</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:170px">Measure Category</th>
+              <th>Indicator Name</th>
+              <th>Numerator Definition</th>
+              <th>Denominator Definition</th>
+              <th>Linked Change Idea / Aim</th>
+              <th style="width:110px">Frequency</th>
+              <th>Data Source</th>
+              <th>Responsible Person</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="measureBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>7. Operational Definition &amp; Mandatory Bundle / Chart Audit Elements</h2>
+        <button class="btn-sm no-print" onclick="addOpDefRow()">+ Add Element</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50px" class="center">#</th>
+              <th>Mandatory Element / Criterion</th>
+              <th>Operational Standard &amp; Frequency</th>
+              <th>Clinical / Process Domain</th>
+              <th class="center" style="width:105px">Audited (N)</th>
+              <th class="center" style="width:105px">Compliant (n)</th>
+              <th class="center" style="width:110px">Compliance %</th>
+              <th class="center no-print" style="width:55px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="opDefBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: 8. PDSA CYCLES -->
+  <section id="tab7" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>8. Planâ€“Doâ€“Studyâ€“Act (PDSA) Iterative Testing Cycles</h2>
+        <button class="btn-sm no-print" onclick="addPdsaCycle()">+ Add PDSA Cycle</button>
+      </div>
+      <div id="pdsaContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 8: 8.1 RUN CHART & SEPARATE OUTCOME / PROCESS GRAPHS -->
+  <section id="tab8" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>8.1 Run Chart &amp; IHI SPC Signal Rules (Shift, Trend, Astronomical, Too Many / Too Few Runs)</h2>
+      </div>
+      <div class="grid-4">
+        <div>
+          <label class="field-label">Improvement Direction</label>
+          <select id="spcDirection" class="cell-select" onchange="updateSpcConfig()">
+            <option value="higher">Higher is Better (e.g., Completeness %)</option>
+            <option value="lower">Lower is Better (e.g., Waiting Time / Sepsis)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Shift Rule (Consecutive Pts vs Median)</label>
+          <input type="number" id="spcShiftRule" min="4" max="10" value="6" oninput="updateSpcConfig()" />
+        </div>
+        <div>
+          <label class="field-label">Trend Rule (Consecutive Inc/Dec Pts)</label>
+          <input type="number" id="spcTrendRule" min="4" max="8" value="5" oninput="updateSpcConfig()" />
+        </div>
+        <div>
+          <label class="field-label">Process Measure Label</label>
+          <input type="text" id="spcProcLabel" placeholder="e.g., Daily Focal Audit Compliance (%)" oninput="updateSpcConfig()" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:10px">
+        <div>
+          <label class="field-label">Outcome Measure Label</label>
+          <input type="text" id="spcOutLabel" placeholder="e.g., Partograph Completeness (%)" oninput="updateSpcConfig()" />
+        </div>
+        <div>
+          <label class="field-label">Balancing Measure Label</label>
+          <input type="text" id="spcBalLabel" placeholder="e.g., Inpatient MR Completeness (%)" oninput="updateSpcConfig()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px" id="spcKpiRow"></div>
+
+    <!-- SEPARATE GRAPHS FOR OUTCOME MEASURE AND PROCESS MEASURE -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="outcomeGraphTitle">8.1A Outcome Measure Run Chart (Separate Graph)</h2>
+        </div>
+        <div class="diagram-box" id="outcomeChartContainer"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2 id="processGraphTitle">8.1B Process Measure Run Chart (Separate Graph)</h2>
+        </div>
+        <div class="diagram-box" id="processChartContainer"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Combined Run Chart Overlay &amp; IHI Runs Test Diagnostics</h2>
+      </div>
+      <div class="diagram-box" id="runChartContainer"></div>
+      <div class="spc-rule-callout" id="runsTestSummaryBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Time-Series Data Entry (Outcome, Process &amp; Balancing Measures + Full SPC Rules)</h2>
+        <button class="btn-sm no-print" onclick="addRunRow()">+ Add Period</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:125px">Period</th>
+              <th style="width:125px">PDSA Stage</th>
+              <th class="center" style="width:85px">Out Num</th>
+              <th class="center" style="width:85px">Out Den</th>
+              <th class="center" style="width:90px">Outcome %</th>
+              <th class="center" style="width:85px">Proc Num</th>
+              <th class="center" style="width:85px">Proc Den</th>
+              <th class="center" style="width:90px">Process %</th>
+              <th class="center" style="width:90px">Bal %</th>
+              <th class="center" style="width:75px">Shift</th>
+              <th class="center" style="width:75px">Trend</th>
+              <th class="center" style="width:115px">Astronomical</th>
+              <th class="center" style="width:130px">Runs (Too Many/Few)</th>
+              <th class="center" style="width:135px">SPC Signal</th>
+              <th class="center no-print" style="width:45px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="runTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 8.2: SPC ALONE (STANDALONE WORKBENCH) -->
+  <section id="tab_spc" class="section-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>8.2 SPC Alone â€” Dedicated Statistical Process Control Workbench</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+          <select id="spcStandaloneSource" class="cell-select" style="width:230px" onchange="renderSpcAlone()">
+            <option value="outcome">Analyze Active QIP: Outcome Measure</option>
+            <option value="process">Analyze Active QIP: Process Measure</option>
+            <option value="custom">Standalone Custom SPC Series</option>
+          </select>
+          <select id="spcChartType" class="cell-select" style="width:190px" onchange="renderSpcAlone()">
+            <option value="run">IHI Run Chart (Median + Runs)</option>
+            <option value="pchart">P-Chart (Proportion Â±3Ïƒ Limits)</option>
+            <option value="xmr">I-MR / XmR Chart (Mean Â±3Ïƒ Limits)</option>
+          </select>
+          <button class="btn-sm" onclick="addStandaloneSpcRow()">+ Add Point</button>
+          <button class="btn-sm" onclick="loadSampleStandaloneSpc()">Load Demo Series</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:14px">
+        <div>
+          <label class="field-label">Series Title</label>
+          <input type="text" id="spcAloneTitle" value="Standalone SPC Indicator Series" oninput="updateSpcAloneMeta()" />
+        </div>
+        <div>
+          <label class="field-label">Desired Direction</label>
+          <select id="spcAloneDir" class="cell-select" onchange="updateSpcAloneMeta()">
+            <option value="higher">Higher is Better</option>
+            <option value="lower">Lower is Better</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Shift Threshold (Pts)</label>
+          <input type="number" id="spcAloneShift" min="4" max="10" value="6" oninput="updateSpcAloneMeta()" />
+        </div>
+        <div>
+          <label class="field-label">Trend Threshold (Pts)</label>
+          <input type="number" id="spcAloneTrend" min="4" max="8" value="5" oninput="updateSpcAloneMeta()" />
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:16px" id="spcAloneKpis"></div>
+
+      <div class="diagram-box" id="spcAloneChartBox"></div>
+
+      <div class="spc-rule-callout" id="spcAloneRuleBox" style="margin-bottom:16px"></div>
+
+      <div class="table-wrap" id="spcAloneCustomTableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:55px" class="center">#</th>
+              <th>Time Period / Subgroup</th>
+              <th>Phase / Annotation</th>
+              <th class="center">Numerator / Value</th>
+              <th class="center">Denominator (Opt.)</th>
+              <th class="center">Rate / Value</th>
+              <th class="center">Center Line</th>
+              <th class="center">LCL / UCL</th>
+              <th class="center">Shift</th>
+              <th class="center">Trend</th>
+              <th class="center">Astronomical</th>
+              <th class="center">Too Many / Too Few</th>
+              <th class="center">Signal</th>
+              <th class="center no-print">Del</th>
+            </tr>
+          </thead>
+          <tbody id="spcAloneTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 9: 9. ACTION TRACKER -->
+  <section id="tab9" class="section-panel">
+    <div class="grid-4" style="margin-bottom:20px" id="actionKpiRow"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>9. QIP Implementation Action Tracker &amp; Accountability Log</h2>
+        <div style="display:flex;gap:8px;align-items:center" class="no-print">
+          <select id="actionFilterStatus" class="cell-select" style="width:165px" onchange="renderActionTracker()">
+            <option value="ALL">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Delayed / Blocked">Delayed / Blocked</option>
+          </select>
+          <button class="btn-sm" onclick="addActionRow()">+ Add Action Item</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:48px" class="center">S.N.</th>
+              <th>Action Item / Task Description</th>
+              <th style="width:185px">Linked Change Idea / PDSA</th>
+              <th style="width:155px">Responsible Focal</th>
+              <th style="width:125px">Start Date</th>
+              <th style="width:125px">Due Date</th>
+              <th style="width:145px">Status</th>
+              <th class="center" style="width:95px">Progress %</th>
+              <th>Verification / Remarks</th>
+              <th class="center no-print" style="width:50px">Del</th>
+            </tr>
+          </thead>
+          <tbody id="actionBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 10: REPORT MODULE -->
+  <section id="tab_report" class="section-panel">
+    <div class="card no-print">
+      <div class="card-header">
+        <h2>10. Automated QIP Executive &amp; Technical Report Module</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-sm" onclick="window.print()">Print / Save Report as PDF</button>
+          <button class="btn-sm" onclick="downloadReportWordHtml()">Download Word-Ready (.doc)</button>
+          <button class="btn-sm" onclick="copyReportPlainText()">Copy Report Text</button>
+        </div>
+      </div>
+      <p style="margin:0;font-size:0.84rem;color:#475569">
+        This report compiles all sections of your active QIPâ€”Facility Profile, Team, Problem Prioritization, SMART Aim, Root Cause Analysis, Driver Diagram, Family of Measures, PDSA Cycles, Separate Outcome &amp; Process SPC Analytics (Shift, Trend, Astronomical, Too Many/Too Few Runs), and Action Trackerâ€”into a ready-to-submit facility quality report.
+      </p>
+    </div>
+
+    <div class="report-sheet" id="reportOutputContainer"></div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "universal_qip_web_projects_v2_4";
+
+/* IHI RUN CHART TABLE OF CRITICAL NUMBER OF RUNS (LOWER = TOO FEW, UPPER = TOO MANY) FOR n = 10..35 */
+const IHI_RUNS_TABLE = {
+  10: [3, 8], 11: [3, 9], 12: [3, 10], 13: [4, 10], 14: [4, 11],
+  15: [4, 12], 16: [5, 12], 17: [5, 13], 18: [5, 14], 19: [6, 14],
+  20: [6, 15], 21: [7, 15], 22: [7, 16], 23: [7, 17], 24: [8, 17],
+  25: [8, 18], 26: [9, 18], 27: [9, 19], 28: [10, 19], 29: [10, 20],
+  30: [10, 21], 31: [11, 21], 32: [11, 22], 33: [12, 22], 34: [12, 23],
+  35: [12, 24]
+};
+
+function getCriticalRunBounds(n) {
+  if (n < 10) return null;
+  if (n <= 35) return IHI_RUNS_TABLE[n];
+  const meanRuns = (n + 2) / 2;
+  const sdRuns = Math.sqrt((n * (n - 2)) / (4 * (n - 1)));
+  return [Math.max(1, Math.round(meanRuns - 1.96 * sdRuns)), Math.round(meanRuns + 1.96 * sdRuns)];
+}
+
+function analyzeSpcSeries(points, config) {
+  const dir = config.direction || "higher";
+  const shiftRule = Number(config.shiftRule) || 6;
+  const trendRule = Number(config.trendRule) || 5;
+  const baselineLocked = Boolean(config.hasBaseline);
+
+  const valid = points.filter(pt => pt.value !== null && !isNaN(pt.value));
+  const evalPts = baselineLocked ? points.slice(1).filter(pt => pt.value !== null && !isNaN(pt.value)) : valid;
+  const values = evalPts.map(pt => pt.value);
+
+  const med = median(values);
+  const mean = values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+  const sd = stdDev(values);
+
+  /* Moving range for XmR */
+  let mrSum = 0, mrCount = 0;
+  for (let i = 1; i < values.length; i++) {
+    mrSum += Math.abs(values[i] - values[i - 1]);
+    mrCount++;
+  }
+  const avgMR = mrCount > 0 ? mrSum / mrCount : 0;
+  const xmrSigma = avgMR / 1.128;
+
+  /* Count total runs above/below median (excluding points exactly on the median) */
+  let runCount = 0;
+  let lastSide = null;
+  let nonMedianCount = 0;
+  if (med !== null) {
+    evalPts.forEach(pt => {
+      if (Math.abs(pt.value - med) < 1e-9) return;
+      nonMedianCount++;
+      const side = pt.value > med ? "above" : "below";
+      if (side !== lastSide) {
+        runCount++;
+        lastSide = side;
+      }
+    });
+  }
+
+  const bounds = getCriticalRunBounds(nonMedianCount);
+  let runsStatus = "Need >=10 non-median pts";
+  let runsFlag = "neutral";
+  if (bounds) {
+    const [lowCrit, highCrit] = bounds;
+    if (runCount <= lowCrit) {
+      runsStatus = `TOO FEW RUNS (${runCount} <= ${lowCrit})`;
+      runsFlag = "too_few";
+    } else if (runCount >= highCrit) {
+      runsStatus = `TOO MANY RUNS (${runCount} >= ${highCrit})`;
+      runsFlag = "too_many";
+    } else {
+      runsStatus = `Normal Runs (${runCount}; range ${lowCrit + 1}â€“${highCrit - 1})`;
+      runsFlag = "normal";
+    }
+  } else if (nonMedianCount > 0) {
+    runsStatus = `${runCount} run(s) across ${nonMedianCount} pts (<10)`;
+  }
+
+  let shiftRun = 0;
+  let trendRun = 0;
+  let prevVal = null;
+  let maxShift = 0;
+  let maxTrend = 0;
+  let astroCount = 0;
+
+  const enriched = points.map((pt, idx) => {
+    if (baselineLocked && idx === 0) {
+      return { ...pt, shiftRun: 0, trendRun: 0, isAstro: false, signal: "Baseline Ref" };
+    }
+    if (pt.value === null || isNaN(pt.value)) {
+      return { ...pt, shiftRun: 0, trendRun: 0, isAstro: false, signal: "Awaiting Data" };
+    }
+    if (med !== null) {
+      const favorable = dir === "higher" ? pt.value > med : pt.value < med;
+      shiftRun = favorable ? shiftRun + 1 : 0;
+    }
+    if (prevVal === null) {
+      trendRun = 1;
+    } else {
+      const improving = dir === "higher" ? pt.value > prevVal : pt.value < prevVal;
+      trendRun = improving ? trendRun + 1 : 1;
+    }
+    prevVal = pt.value;
+    maxShift = Math.max(maxShift, shiftRun);
+    maxTrend = Math.max(maxTrend, trendRun);
+
+    const sigmaRef = xmrSigma > 0 ? xmrSigma : sd;
+    const isAstro = (values.length >= 5 && sigmaRef > 0 && Math.abs(pt.value - mean) > 2.5 * sigmaRef);
+    if (isAstro) astroCount++;
+
+    const hasShift = shiftRun >= shiftRule;
+    const hasTrend = trendRun >= trendRule;
+    const tags = [];
+    if (hasShift) tags.push(`SHIFT (${shiftRun})`);
+    if (hasTrend) tags.push(`TREND (${trendRun})`);
+    if (isAstro) tags.push("ASTRONOMICAL");
+    if (runsFlag === "too_few") tags.push("TOO FEW RUNS");
+    if (runsFlag === "too_many") tags.push("TOO MANY RUNS");
+
+    return {
+      ...pt,
+      shiftRun,
+      trendRun,
+      isAstro,
+      signal: tags.length ? tags.join(" + ") : "Common Cause"
+    };
+  });
+
+  return {
+    points: enriched,
+    median: med,
+    mean,
+    sd,
+    xmrSigma,
+    maxShift,
+    maxTrend,
+    astroCount,
+    runCount,
+    nonMedianCount,
+    bounds,
+    runsStatus,
+    runsFlag
+  };
+}
+
+function blankProject(id, title) {
+  return {
+    id: id || ("qip_" + Date.now()),
+    title: title || "New Quality Improvement Project",
+    org: { name: "", location: "", catchment: "", scope: "", staff: "", volume: "", mission: "" },
+    team: [
+      { name: "", profession: "", position: "", qiRole: "Chairperson", resp: "" },
+      { name: "", profession: "", position: "", qiRole: "Secretary", resp: "" },
+      { name: "", profession: "", position: "", qiRole: "HMIS / Data Focal", resp: "" },
+      { name: "", profession: "", position: "", qiRole: "Unit Lead", resp: "" },
+      { name: "", profession: "", position: "", qiRole: "Quality Officer", resp: "" }
+    ],
+    problems: [
+      { name: "", source: "", mag: "", feas: "", sev: "", cost: "", time: "" },
+      { name: "", source: "", mag: "", feas: "", sev: "", cost: "", time: "" },
+      { name: "", source: "", mag: "", feas: "", sev: "", cost: "", time: "" }
+    ],
+    literature: [{ study: "", setting: "", rate: "", barriers: "", relevance: "" }],
+    aim: { problemStatement: "", indicator: "", population: "", baseline: "", target: "", start: "", end: "" },
+    rca: [
+      { domain: "Staff / People", cause: "", detail: "", impact: "", ease: "" },
+      { domain: "Leadership / Governance", cause: "", detail: "", impact: "", ease: "" },
+      { domain: "System / Process", cause: "", detail: "", impact: "", ease: "" },
+      { domain: "Equipment / Supplies", cause: "", detail: "", impact: "", ease: "" }
+    ],
+    drivers: [
+      { primary: "", secondary: "", concepts: "" },
+      { primary: "", secondary: "", concepts: "" }
+    ],
+    changeIdeas: [
+      { idea: "", driver: "", eff: "", feas: "", cost: "", time: "" },
+      { idea: "", driver: "", eff: "", feas: "", cost: "", time: "" }
+    ],
+    measures: [
+      { type: "6.1 / 6.2 Outcome Measure", name: "", num: "", den: "", link: "Overall Aim", freq: "Weekly", source: "", owner: "" },
+      { type: "6.4 Process Measure 1", name: "", num: "", den: "", link: "Change Idea #1", freq: "Weekly", source: "", owner: "" },
+      { type: "6.5 Balancing Measure", name: "", num: "", den: "", link: "System Guardrail", freq: "Weekly", source: "", owner: "" }
+    ],
+    opDefs: [{ item: "", standard: "", domain: "", audited: "", compliant: "" }],
+    pdsa: [{ cycle: "PDSA Cycle 1", aimIdea: "", actionPlan: "", dataPlan: "", prediction: "", doSummary: "", studyResults: "", actDecision: "" }],
+    actions: [{ task: "", linkedIdea: "PDSA Cycle 1", owner: "", startDate: "", dueDate: "", status: "Not Started", progress: 0, notes: "" }],
+    spc: {
+      direction: "higher",
+      shiftRule: 6,
+      trendRule: 5,
+      outLabel: "Outcome Measure (%)",
+      procLabel: "Process Measure (%)",
+      balLabel: "Balancing Measure (%)",
+      rows: [
+        { period: "Baseline", stage: "Baseline", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 1", stage: "PDSA Cycle 1", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 2", stage: "PDSA Cycle 1", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 3", stage: "PDSA Cycle 1", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 4", stage: "PDSA Cycle 2", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 5", stage: "PDSA Cycle 2", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 6", stage: "PDSA Cycle 2", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 7", stage: "PDSA Cycle 3", num: "", den: "", procNum: "", procDen: "", bal: "" },
+        { period: "Week 8", stage: "Sustainment", num: "", den: "", procNum: "", procDen: "", bal: "" }
+      ]
+    },
+    spcStandalone: {
+      title: "Standalone SPC Indicator Series",
+      direction: "higher",
+      shiftRule: 6,
+      trendRule: 5,
+      rows: [
+        { label: "Wk 1", phase: "Baseline", num: 12, den: 30 },
+        { label: "Wk 2", phase: "Baseline", num: 13, den: 30 },
+        { label: "Wk 3", phase: "PDSA 1", num: 16, den: 30 },
+        { label: "Wk 4", phase: "PDSA 1", num: 18, den: 30 },
+        { label: "Wk 5", phase: "PDSA 1", num: 19, den: 30 },
+        { label: "Wk 6", phase: "PDSA 2", num: 22, den: 30 },
+        { label: "Wk 7", phase: "PDSA 2", num: 24, den: 30 },
+        { label: "Wk 8", phase: "PDSA 2", num: 25, den: 30 },
+        { label: "Wk 9", phase: "Sustainment", num: 26, den: 30 },
+        { label: "Wk 10", phase: "Sustainment", num: 27, den: 30 },
+        { label: "Wk 11", phase: "Sustainment", num: 27, den: 30 },
+        { label: "Wk 12", phase: "Sustainment", num: 28, den: 30 }
+      ]
+    }
+  };
+}
+
+function ensureProjectSchema(proj) {
+  const base = blankProject(proj.id, proj.title);
+  const rows = (proj.spc && Array.isArray(proj.spc.rows) && proj.spc.rows.length > 0)
+    ? proj.spc.rows.map(r => ({ procNum: "", procDen: "", ...r }))
+    : base.spc.rows;
+  return {
+    ...base,
+    ...proj,
+    org: { ...base.org, ...(proj.org || {}) },
+    aim: { ...base.aim, ...(proj.aim || {}) },
+    actions: Array.isArray(proj.actions) ? proj.actions : base.actions,
+    spc: { ...base.spc, ...(proj.spc || {}), rows },
+    spcStandalone: { ...base.spcStandalone, ...(proj.spcStandalone || {}) }
+  };
+}
+
+function sampleBirshiwaProject() {
+  const p = blankProject("qip_sample_bph", "Sample: Improving Partograph Completeness (BPH)");
+  p.org = {
+    name: "Birshiwa Primary Hospital",
+    location: "Central Zone of Tigray, Mereb-Leke Woreda, Rama (42 km North of Adwa)",
+    catchment: "Serves >60,000 catchment population and acts as referral center for surrounding health centers",
+    scope: "Outpatient (OPD, TB & ART), Inpatient (Surgical, Medical, Pediatric, GYN/OBS), Emergency, Lab & Radiology",
+    staff: ">120 technical & administrative staff, including 12 midwives and 2 IESOs in Maternal & Neonatal Care",
+    volume: ">1,250 skilled deliveries annually",
+    mission: "Reduce morbidity, mortality, and disability and improve community health status through comprehensive promotive, preventive, and curative services."
+  };
+  p.team = [
+    { name: "Mr. Tesfom T/Birhan", profession: "MHA", position: "CEO", qiRole: "Member", resp: "Executive sponsorship & resource mobilization" },
+    { name: "Dr. Hadera Hailu", profession: "MD", position: "CCO", qiRole: "Chairperson", resp: "Chairs QI team meetings & clinical governance" },
+    { name: "Dr. H/slassie G/Mariam", profession: "MD", position: "Quality Head", qiRole: "Secretary", resp: "Documents QI minutes & coordinates weekly quality audits" },
+    { name: "Ms. Lielti G/hawerya", profession: "HIT", position: "HMIS Focal", qiRole: "HMIS / Data Focal", resp: "Extracts HMIS delivery denominators & validates data" },
+    { name: "Mr. Azezew Tsegay", profession: "Midwife", position: "MCH Head", qiRole: "Unit Lead", resp: "Leads delivery ward implementation & daily focal audits" },
+    { name: "Mr. Yirgalem Teklay", profession: "MHA", position: "Quality Officer", qiRole: "Quality Officer", resp: "Prepares tracking logbooks & facilitates on-job training" }
+  ];
+  p.problems = [
+    { name: "Low completeness of partograph", source: "40 delivery MRs (40% vs 100% standard)", mag: 3, feas: 3, sev: 3, cost: 3, time: 3 },
+    { name: "Low inpatient medical record completeness", source: "Inpatient MR review (Balancing measure)", mag: 3, feas: 3, sev: 3, cost: 3, time: 3 },
+    { name: "Low 4th ANC visit coverage", source: "12-month HMIS report", mag: 3, feas: 2, sev: 3, cost: 3, time: 2 },
+    { name: "Long waiting time to get ANC service", source: "12-month HMIS & client flow", mag: 3, feas: 2, sev: 3, cost: 2, time: 2 }
+  ];
+  p.literature = [
+    { study: "Kinley et al. (2018)", setting: "Gelephu Referral Hospital, Bhutan", rate: "0.0%", barriers: "Knowledge gap, poor supervision, no auditing", relevance: "Mirrors BPH root causes" },
+    { study: "Desalegn et al. (2015)", setting: "Bale Zone Public Facilities, Ethiopia", rate: "0% full (69.9% partial)", barriers: "Incomplete plotting across labor stages", relevance: "Confirms Ethiopian regional baseline gap" }
+  ];
+  p.aim = {
+    problemStatement: "During the 8-month baseline period (July 2011 to February 2012 E.C.), partograph completeness at Birshiwa Primary Hospital was only 40% against the 100% standard, contributing to preventable intrapartum complications.",
+    indicator: "partograph completeness",
+    population: "mothers delivering at Birshiwa Primary Hospital",
+    baseline: 40,
+    target: 100,
+    start: "20/07/2012 E.C.",
+    end: "30/10/2012 E.C."
+  };
+  p.rca = [
+    { domain: "Staff / People", cause: "Knowledge & skill gap on partograph plotting", detail: "No continuous capacity building or refresher training", impact: 3, ease: 3 },
+    { domain: "Leadership / Governance", cause: "No accountability mechanism for unit heads", detail: "Documentation completeness not enforced in unit reviews", impact: 3, ease: 2 },
+    { domain: "System / Process", cause: "No daily follow-up or routine partograph audit", detail: "No audit logbook or focal person existed", impact: 3, ease: 3 },
+    { domain: "System / Process", cause: "No bedside handover during shift changes", detail: "Active labor charts not handed over across duty shifts", impact: 3, ease: 3 },
+    { domain: "Equipment / Supplies", cause: "Periodic shortage of printed partographs", detail: "No bi-weekly minimum stock check", impact: 2, ease: 2 }
+  ];
+  p.drivers = [
+    { primary: "1. Provider Competency & Motivation", secondary: "Mastery of all 11 WHO partograph elements", concepts: "On-job training; Weekly case presentations; Weekly mentorship" },
+    { primary: "2. Routine Audit & Accountability", secondary: "Daily chart verification & immediate constructive feedback", concepts: "Daily focal-person audit with tracking logbook; Weekly Quality Unit chart audit" },
+    { primary: "3. Care Continuity & Shift Handover", secondary: "Uninterrupted intrapartum monitoring across duty shifts", concepts: "Structured bedside handover at every shift change" }
+  ];
+  p.changeIdeas = [
+    { idea: "On-job training on partograph documentation and utilization", driver: "Provider Competency", eff: 3, feas: 3, cost: 3, time: 3 },
+    { idea: "Daily follow-up & focal-person audit with tracking logbook", driver: "Audit & Accountability", eff: 3, feas: 2, cost: 3, time: 3 },
+    { idea: "Bedside handover of partograph during every shift change", driver: "Care Continuity", eff: 2, feas: 3, cost: 3, time: 3 }
+  ];
+  p.measures = [
+    { type: "6.1 / 6.2 Outcome Measure", name: "% of partograph completeness", num: "# of mothers with 100% completed partograph", den: "# of eligible mothers delivering in BPH", link: "Overall Aim (40% -> 100%)", freq: "Weekly", source: "Medical record review", owner: "Mr. Azezew Tsegay" },
+    { type: "6.4 Process Measure 1", name: "% of days daily follow-up & audit completed", num: "# of days focal audit & feedback logged", den: "7 days of the week", link: "Change Idea #2: Daily focal audit", freq: "Weekly", source: "Follow-up tracking logbook", owner: "Mr. Azezew & Mr. Yirgalem" },
+    { type: "6.5 Balancing Measure", name: "% of inpatient medical record completeness", num: "Sum of 'Yes' checklist criteria across audited charts", den: "Total surveyed inpatient charts x 7 criteria", link: "Prevents documentation trade-off", freq: "Weekly", source: "Inpatient MR audit", owner: "Mr. Azezew & Mr. Yirgalem" }
+  ];
+  p.opDefs = [
+    { item: "1. Identification", standard: "All client & admission identifiers completely filled", domain: "Patient ID", audited: 40, compliant: 39 },
+    { item: "2. Fetal Heart Rate (FHR)", standard: "Monitored and plotted every 30 minutes", domain: "Fetal Well-being", audited: 40, compliant: 36 },
+    { item: "5. Cervical Dilatation", standard: "Plotted every 4 hours relative to alert/action lines", domain: "Labor Progress", audited: 40, compliant: 38 },
+    { item: "7. Uterine Contractions", standard: "Recorded every 30 minutes (freq/10m & duration)", domain: "Labor Progress", audited: 40, compliant: 37 }
+  ];
+  p.pdsa = [
+    {
+      cycle: "PDSA Cycle 1",
+      aimIdea: "Train 100% of MCH midwives on partograph documentation & utilization.",
+      actionPlan: "2-day hands-on training in BPH MCH Dept.",
+      dataPlan: "Track % midwives trained and weekly % partograph completeness.",
+      prediction: "Partograph completeness rises from 40% to 70%.",
+      doSummary: "Trained 8/10 (80%) delivery & postnatal midwives across two shifts.",
+      studyResults: "Improved familiarity with the 11 elements generated an upward shift.",
+      actDecision: "ADAPT â€” Continue recurring on-job training for rotating staff."
+    },
+    {
+      cycle: "PDSA Cycle 2",
+      aimIdea: "Assign dedicated focal person for daily partograph audit & immediate feedback.",
+      actionPlan: "Focal person audits 100% of deliveries daily using tracking logbook.",
+      dataPlan: "Daily logbook completion rate + weekly MR partograph completeness.",
+      prediction: "100% daily audit coverage, increasing partograph completeness to >90%.",
+      doSummary: "Focal person audited every delivery chart daily and gave immediate peer feedback.",
+      studyResults: "Sustained upward shift signal (>=6 points above median) reaching 96.7%.",
+      actDecision: "ADOPT â€” Institutionalize daily focal-person auditing into routine MCH operations."
+    }
+  ];
+  p.actions = [
+    { task: "Conduct 2-day hands-on training on 11 WHO partograph elements for all MCH midwives", linkedIdea: "PDSA Cycle 1", owner: "Mr. Azezew & Mr. Yirgalem", startDate: "2026-05-05", dueDate: "2026-05-12", status: "Completed", progress: 100, notes: "8/10 midwives trained initially; 2 rotating staff trained in Week 3." },
+    { task: "Print and distribute daily focal-person partograph audit tracking logbook", linkedIdea: "PDSA Cycle 2", owner: "Mr. Yirgalem Teklay", startDate: "2026-05-15", dueDate: "2026-05-20", status: "Completed", progress: 100, notes: "Logbook placed in Labor & Delivery nursing station." }
+  ];
+  p.spc = {
+    direction: "higher",
+    shiftRule: 6,
+    trendRule: 5,
+    outLabel: "Partograph Completeness (%)",
+    procLabel: "Daily Focal Audit Compliance (%)",
+    balLabel: "Inpatient MR Completeness (%)",
+    rows: [
+      { period: "Baseline", stage: "Baseline", num: 16, den: 40, procNum: 0, procDen: 7, bal: 72 },
+      { period: "Week 1", stage: "PDSA Cycle 1", num: 16, den: 25, procNum: 3, procDen: 7, bal: 75 },
+      { period: "Week 2", stage: "PDSA Cycle 1", num: 18, den: 26, procNum: 4, procDen: 7, bal: 77 },
+      { period: "Week 3", stage: "PDSA Cycle 1", num: 19, den: 27, procNum: 5, procDen: 7, bal: 79 },
+      { period: "Week 4", stage: "PDSA Cycle 1", num: 20, den: 27, procNum: 5, procDen: 7, bal: 80 },
+      { period: "Week 5", stage: "PDSA Cycle 2", num: 22, den: 26, procNum: 6, procDen: 7, bal: 83 },
+      { period: "Week 6", stage: "PDSA Cycle 2", num: 24, den: 28, procNum: 6, procDen: 7, bal: 85 },
+      { period: "Week 7", stage: "PDSA Cycle 2", num: 25, den: 28, procNum: 7, procDen: 7, bal: 87 },
+      { period: "Week 8", stage: "PDSA Cycle 2", num: 26, den: 29, procNum: 7, procDen: 7, bal: 89 },
+      { period: "Week 9", stage: "PDSA Cycle 3", num: 26, den: 28, procNum: 7, procDen: 7, bal: 90 },
+      { period: "Week 10", stage: "PDSA Cycle 3", num: 27, den: 29, procNum: 7, procDen: 7, bal: 91 },
+      { period: "Week 11", stage: "Sustainment", num: 28, den: 29, procNum: 7, procDen: 7, bal: 93 },
+      { period: "Week 12", stage: "Sustainment", num: 29, den: 30, procNum: 7, procDen: 7, bal: 94 }
+    ]
+  };
+  return p;
+}
+
+let state = { projects: [], activeId: "" };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+        parsed.projects = parsed.projects.map(ensureProjectSchema);
+        state = parsed;
+        if (!state.projects.some(p => p.id === state.activeId)) state.activeId = state.projects[0].id;
+        return;
+      }
+    }
+  } catch (e) {}
+  const defProj = blankProject("qip_default_1", "QIP-001 (Blank Universal Template)");
+  state = { projects: [defProj], activeId: defProj.id };
+  saveState(false);
+}
+
+function updateSaveBadge(msg, isWarn) {
+  const badge = document.getElementById("saveStatusBadge");
+  if (!badge) return;
+  badge.textContent = msg;
+  badge.style.background = isWarn ? "#B91C1C" : "rgba(255,255,255,0.18)";
+}
+
+function saveState(showTime = true) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (showTime) {
+      const now = new Date();
+      updateSaveBadge(`Saved ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`, false);
+    }
+    return true;
+  } catch (e) {
+    updateSaveBadge("Storage Blocked (Use Backup)", true);
+    return false;
+  }
+}
+
+function manualSaveProject() {
+  const ok = saveState(true);
+  const btn = document.getElementById("saveProjectBtn");
+  if (ok) {
+    const orig = btn.textContent;
+    btn.textContent = "Saved!";
+    setTimeout(() => { btn.textContent = orig; }, 1400);
+  } else {
+    alert("Browser storage is restricted. Click 'Backup All' to save a permanent backup file.");
+  }
+}
+
+window.addEventListener("beforeunload", () => saveState(false));
+
+function currentProject() {
+  return state.projects.find(p => p.id === state.activeId) || state.projects[0];
+}
+
+function openTab(tabId, btn) {
+  document.querySelectorAll(".section-panel").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+  if (tabId === "tab1") renderTeamAndOrg();
+  else if (tabId === "tab2") renderProblems();
+  else if (tabId === "tab3") renderAimAndLit();
+  else if (tabId === "tab4") renderRca();
+  else if (tabId === "tab5") { renderDriverDiagram(); renderChangeIdeas(); }
+  else if (tabId === "tab6") renderMeasuresAndOpDefs();
+  else if (tabId === "tab7") renderPdsa();
+  else if (tabId === "tab8") renderRunChart();
+  else if (tabId === "tab_spc") renderSpcAlone();
+  else if (tabId === "tab9") renderActionTracker();
+  else if (tabId === "tab_report") renderReportModule();
+}
+
+function switchProject(id) {
+  state.activeId = id;
+  saveState();
+  renderAll();
+}
+
+function createNewBlankProject() {
+  const name = prompt("Enter a short title for the new QIP:", "QIP-" + String(state.projects.length + 1).padStart(3, "0"));
+  if (!name) return;
+  const p = blankProject("qip_" + Date.now(), name.trim());
+  state.projects.push(p);
+  state.activeId = p.id;
+  saveState();
+  renderAll();
+}
+
+function loadSampleProject() {
+  const existing = state.projects.find(p => p.id === "qip_sample_bph");
+  if (existing) state.activeId = existing.id;
+  else {
+    const s = sampleBirshiwaProject();
+    state.projects.push(s);
+    state.activeId = s.id;
+  }
+  saveState();
+  renderAll();
+}
+
+function clearCurrentProject() {
+  if (!confirm("Reset all fields in the current QIP to blank?")) return;
+  const cur = currentProject();
+  const idx = state.projects.findIndex(p => p.id === cur.id);
+  state.projects[idx] = blankProject(cur.id, cur.title);
+  saveState();
+  renderAll();
+}
+
+function backupAllData() {
+  saveState(true);
+  const blob = new Blob([JSON.stringify({ backupVersion: "2.4", exportedAt: new Date().toISOString(), state }, null, 2)], { type: "application/json;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `QIP_Dashboard_Full_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function restoreAllData(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      let restoredState = (parsed && parsed.state && Array.isArray(parsed.state.projects)) ? parsed.state : (Array.isArray(parsed.projects) ? parsed : null);
+      if (!restoredState && parsed && parsed.title) {
+        const single = ensureProjectSchema(parsed);
+        single.id = single.id || ("qip_" + Date.now());
+        state.projects.push(single);
+        state.activeId = single.id;
+        saveState(true);
+        renderAll();
+        return;
+      }
+      if (!restoredState) { alert("Invalid backup file format."); return; }
+      restoredState.projects = restoredState.projects.map(ensureProjectSchema);
+      if (!restoredState.projects.some(p => p.id === restoredState.activeId)) restoredState.activeId = restoredState.projects[0].id;
+      state = restoredState;
+      saveState(true);
+      renderAll();
+      alert(`Backup restored (${state.projects.length} project(s)).`);
+    } catch (err) {
+      alert("Could not restore backup: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+  evt.target.value = "";
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(currentProject(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (currentProject().title || "QIP_Project").replace(/[^a-z0-9_-]/gi, "_") + ".json";
+  a.click();
+}
+
+function importJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const obj = ensureProjectSchema(JSON.parse(e.target.result));
+      obj.id = "qip_" + Date.now();
+      if (!obj.title) obj.title = file.name.replace(/\.json$/i, "");
+      state.projects.push(obj);
+      state.activeId = obj.id;
+      saveState();
+      renderAll();
+    } catch (err) { alert("Invalid QIP JSON file."); }
+  };
+  reader.readAsText(file);
+  evt.target.value = "";
+}
+
+function esc(val) {
+  return String(val == null ? "" : val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function updateField(section, key, val) {
+  currentProject()[section][key] = val;
+  scheduleSave();
+  if (section === "org" && key === "name") { renderAimPreview(); renderDriverDiagram(); }
+}
+
+/* TAB 1: TEAM & ORG */
+function renderTeamAndOrg() {
+  const p = currentProject();
+  document.getElementById("teamBody").innerHTML = p.team.map((m, i) => `
+    <tr>
+      <td class="center"><strong>${i + 1}</strong></td>
+      <td><input type="text" value="${esc(m.name)}" oninput="updateArr('team',${i},'name',this.value)" /></td>
+      <td><input type="text" value="${esc(m.profession)}" oninput="updateArr('team',${i},'profession',this.value)" /></td>
+      <td><input type="text" value="${esc(m.position)}" oninput="updateArr('team',${i},'position',this.value)" /></td>
+      <td><input type="text" value="${esc(m.qiRole)}" oninput="updateArr('team',${i},'qiRole',this.value)" /></td>
+      <td><input type="text" value="${esc(m.resp)}" oninput="updateArr('team',${i},'resp',this.value)" /></td>
+      <td class="center no-print"><button class="btn-sm" onclick="removeArr('team',${i})">&times;</button></td>
+    </tr>
+  `).join("");
+
+  ["name","location","catchment","scope","staff","volume","mission"].forEach(k => {
+    const el = document.getElementById("org" + k.charAt(0).toUpperCase() + k.slice(1));
+    if (el) el.value = p.org[k] || "";
+  });
+}
+function addTeamRow() { currentProject().team.push({ name: "", profession: "", position: "", qiRole: "Member", resp: "" }); saveState(); renderTeamAndOrg(); }
+
+let _saveTimer = null;
+function scheduleSave() {
+  if (_saveTimer) clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(() => saveState(true), 250);
+}
+
+function updateArr(arrName, idx, key, val) {
+  currentProject()[arrName][idx][key] = val;
+  scheduleSave();
+  if (arrName === "problems") updateProblemRowDerived(idx);
+  if (arrName === "rca") updateRcaRowDerived(idx);
+  if (arrName === "drivers") renderDriverDiagram();
+  if (arrName === "changeIdeas") updateChangeRowDerived(idx);
+  if (arrName === "opDefs") updateOpDefRowDerived(idx);
+  if (arrName === "actions") updateActionKpisOnly();
+}
+function removeArr(arrName, idx) {
+  currentProject()[arrName].splice(idx, 1);
+  saveState();
+  renderAll();
+}
+
+function updateProblemRowDerived(idx) {
+  const p = currentProject();
+  const scored = p.problems.map((item, i) => {
+    const vals = [item.mag, item.feas, item.sev, item.cost, item.time].map(Number);
+    const total = vals.every(v => v >= 1 && v <= 3) ? vals.reduce((a, b) => a + b, 0) : null;
+    return { ...item, i, total };
+  });
+  const validTotals = scored.filter(s => s.total !== null).map(s => s.total).sort((a, b) => b - a);
+  const tr = document.querySelectorAll("#problemBody tr")[idx];
+  if (tr) {
+    const item = scored[idx];
+    const rank = item.total !== null ? validTotals.indexOf(item.total) + 1 : null;
+    let badge = `<span class="badge b-gray">Pending</span>`;
+    if (rank === 1) badge = `<span class="badge b-green">#1 Selected QIP</span>`;
+    else if (rank !== null && rank <= 3) badge = `<span class="badge b-amber">High Priority</span>`;
+    else if (rank !== null) badge = `<span class="badge b-red">Deferred</span>`;
+    tr.cells[8].innerHTML = `<strong>${item.total !== null ? item.total + " / 15" : "â€”"}</strong>`;
+    tr.cells[9].innerHTML = `<strong>${rank !== null ? "#" + rank : "â€”"}</strong>`;
+    tr.cells[10].innerHTML = badge;
+  }
+  renderHorizontalBarChart("problemChartContainer", scored.filter(s => s.name && s.total !== null).map(s => ({ label: s.name, value: s.total, max: 15 })), "Score candidate problems (1â€“3) above to display the prioritization chart.");
+}
+
+function updateRcaRowDerived(idx) {
+  const p = currentProject();
+  const scored = p.rca.map((r, i) => {
+    const imp = Number(r.impact), ease = Number(r.ease);
+    const total = (imp >= 1 && imp <= 3 && ease >= 1 && ease <= 3) ? imp + ease : null;
+    return { ...r, i, total };
+  });
+  const valid = scored.filter(s => s.total !== null).map(s => s.total).sort((a, b) => b - a);
+  const tr = document.querySelectorAll("#rcaBody tr")[idx];
+  if (tr) {
+    const r = scored[idx];
+    const rank = r.total !== null ? valid.indexOf(r.total) + 1 : null;
+    let quad = `<span class="badge b-gray">Pending</span>`;
+    if (r.total === 6) quad = `<span class="badge b-green">Quick Win (6/6)</span>`;
+    else if (r.total === 5) quad = `<span class="badge b-amber">High Priority (5/6)</span>`;
+    else if (r.total !== null) quad = `<span class="badge b-blue">Secondary (${r.total}/6)</span>`;
+    tr.cells[6].innerHTML = `<strong>${r.total !== null ? r.total + "/6" : "â€”"}</strong>`;
+    tr.cells[7].innerHTML = `<strong>${rank !== null ? "#" + rank : "â€”"}</strong>`;
+    tr.cells[8].innerHTML = quad;
+  }
+  renderFishboneSvg("fishboneContainer");
+}
+
+function updateChangeRowDerived(idx) {
+  const p = currentProject();
+  const scored = p.changeIdeas.map((c, i) => {
+    const vals = [c.eff, c.feas, c.cost, c.time].map(Number);
+    const total = vals.every(v => v >= 1 && v <= 3) ? vals.reduce((a, b) => a + b, 0) : null;
+    return { ...c, i, total };
+  });
+  const valid = scored.filter(s => s.total !== null).map(s => s.total).sort((a, b) => b - a);
+  const tr = document.querySelectorAll("#changeBody tr")[idx];
+  if (tr) {
+    const c = scored[idx];
+    const rank = c.total !== null ? valid.indexOf(c.total) + 1 : null;
+    let seq = `<span class="badge b-gray">Pending</span>`;
+    if (rank === 1) seq = `<span class="badge b-green">1st &rarr; PDSA Cycle 1</span>`;
+    else if (rank === 2) seq = `<span class="badge b-blue">2nd &rarr; PDSA Cycle 2</span>`;
+    else if (rank === 3) seq = `<span class="badge b-amber">3rd &rarr; PDSA Cycle 3</span>`;
+    else if (rank !== null) seq = `<span class="badge b-gray">Subsequent Cycle</span>`;
+    tr.cells[7].innerHTML = `<strong>${c.total !== null ? c.total + "/12" : "â€”"}</strong>`;
+    tr.cells[8].innerHTML = `<strong>${rank !== null ? "#" + rank : "â€”"}</strong>`;
+    tr.cells[9].innerHTML = seq;
+  }
+  renderHorizontalBarChart("changeChartContainer", scored.filter(s => s.idea && s.total !== null).map(s => ({ label: s.idea, value: s.total, max: 12 })), "Score change ideas (1â€“3) above to display the ranking chart.");
+}
+
+function updateOpDefRowDerived(idx) {
+  const o = currentProject().opDefs[idx];
+  const tr = document.querySelectorAll("#opDefBody tr")[idx];
+  if (tr && o) {
+    const aud = Number(o.audited), comp = Number(o.compliant);
+    const pct = (aud > 0 && o.compliant !== "") ? ((comp / aud) * 100).toFixed(1) + "%" : "â€”";
+    tr.cells[6].innerHTML = `<strong>${pct}</strong>`;
+  }
+}
+
+function updateActionKpisOnly() {
+  const p = currentProject();
+  const total = p.actions.length;
+  const done = p.actions.filter(a => a.status === "Completed").length;
+  const inProg = p.actions.filter(a => a.status === "In Progress").length;
+  const delayed = p.actions.filter(a => a.status === "Delayed / Blocked").length;
+  const avg = total ? Math.round(p.actions.reduce((acc, a) => acc + (Number(a.progress) || 0), 0) / total) : 0;
+  document.getElementById("actionKpiRow").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">Total Action Items</div><div class="kpi-value">${total}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Completed</div><div class="kpi-value" style="color:#15803D">${done}</div></div>
+    <div class="kpi-box"><div class="kpi-label">In Progress / Delayed</div><div class="kpi-value">${inProg} / <span style="color:#B91C1C">${delayed}</span></div></div>
+    <div class="kpi-box"><div class="kpi-label">Mean Execution Progress</div><div class="kpi-value">${avg}%</div></div>
+  `;
+}
+
+/* TAB 2: PROBLEMS */
+function renderProblems() {
+  const p = currentProject();
+  const scored = p.problems.map((item, idx) => {
+    const vals = [item.mag, item.feas, item.sev, item.cost, item.time].map(Number);
+    const total = vals.every(v => v >= 1 && v <= 3) ? vals.reduce((a, b) => a + b, 0) : null;
+    return { ...item, idx, total };
+  });
+  const validTotals = scored.filter(s => s.total !== null).map(s => s.total).sort((a, b) => b - a);
+  document.getElementById("problemBody").innerHTML = scored.map((item, i) => {
+    const rank = item.total !== null ? validTotals.indexOf(item.total) + 1 : null;
+    let badge = `<span class="badge b-gray">Pending</span>`;
+    if (rank === 1) badge = `<span class="badge b-green">#1 Selected QIP</span>`;
+    else if (rank !== null && rank <= 3) badge = `<span class="badge b-amber">High Priority</span>`;
+    else if (rank !== null) badge = `<span class="badge b-red">Deferred</span>`;
+    return `
+      <tr>
+        <td class="center"><strong>${i + 1}</strong></td>
+        <td><input type="text" value="${esc(item.name)}" oninput="updateArr('problems',${i},'name',this.value)" /></td>
+        <td><input type="text" value="${esc(item.source)}" oninput="updateArr('problems',${i},'source',this.value)" /></td>
+        ${["mag","feas","sev","cost","time"].map(k => `<td class="center"><input type="number" min="1" max="3" value="${esc(item[k])}" style="text-align:center" oninput="updateArr('problems',${i},'${k}',this.value)" /></td>`).join("")}
+        <td class="center"><strong>${item.total !== null ? item.total + " / 15" : "â€”"}</strong></td>
+        <td class="center"><strong>${rank !== null ? "#" + rank : "â€”"}</strong></td>
+        <td class="center">${badge}</td>
+        <td class="center no-print"><button class="btn-sm" onclick="removeArr('problems',${i})">&times;</button></td>
+      </tr>
+    `;
+  }).join("");
+  renderHorizontalBarChart("problemChartContainer", scored.filter(s => s.name && s.total !== null).map(s => ({ label: s.name, value: s.total, max: 15 })), "Score candidate problems (1â€“3) above to display the prioritization chart.");
+}
+function addProblemRow() { currentProject().problems.push({ name: "", source: "", mag: "", feas: "", sev: "", cost: "", time: "" }); saveState(); renderProblems(); }
+
+function renderHorizontalBarChart(containerId, items, emptyMsg) {
+  const el = document.getElementById(containerId);
+  if (!items || !items.length) { el.innerHTML = `<div style="text-align:center;color:#64748B;padding:22px;font-size:0.88rem">${emptyMsg}</div>`; return; }
+  const sorted = [...items].sort((a, b) => b.value - a.value);
+  const width = 880, labelW = 340, barAreaW = 450, height = sorted.length * 34 + 30;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" style="max-width:${width}px;display:block;margin:0 auto">`;
+  sorted.forEach((d, idx) => {
+    const y = 12 + idx * 34;
+    const pct = Math.min(1, Math.max(0, d.value / d.max));
+    const bw = Math.round(pct * barAreaW);
+    const shortLbl = d.label.length > 46 ? d.label.slice(0, 44) + "â€¦" : d.label;
+    svg += `
+      <text x="${labelW - 10}" y="${y + 17}" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">${esc(shortLbl)}</text>
+      <rect x="${labelW}" y="${y + 3}" width="${barAreaW}" height="20" rx="4" fill="#E2E8F0" />
+      <rect x="${labelW}" y="${y + 3}" width="${bw}" height="20" rx="4" fill="${idx === 0 ? "#154CDD" : "#0D9488"}" />
+      <text x="${labelW + bw + 8}" y="${y + 17}" font-size="12" font-weight="700" fill="#0F172A">${d.value}/${d.max}</text>
+    `;
+  });
+  svg += `</svg>`;
+  el.innerHTML = svg;
+}
+
+/* TAB 3: BACKGROUND & AIM */
+function renderAimAndLit() {
+  const p = currentProject();
+  document.getElementById("litBody").innerHTML = p.literature.map((row, i) => `
+    <tr>
+      <td><input type="text" value="${esc(row.study)}" oninput="updateArr('literature',${i},'study',this.value)" /></td>
+      <td><input type="text" value="${esc(row.setting)}" oninput="updateArr('literature',${i},'setting',this.value)" /></td>
+      <td><input type="text" value="${esc(row.rate)}" oninput="updateArr('literature',${i},'rate',this.value)" /></td>
+      <td><input type="text" value="${esc(row.barriers)}" oninput="updateArr('literature',${i},'barriers',this.value)" /></td>
+      <td><input type="text" value="${esc(row.relevance)}" oninput="updateArr('literature',${i},'relevance',this.value)" /></td>
+      <td class="center no-print"><button class="btn-sm" onclick="removeArr('literature',${i})">&times;</button></td>
+    </tr>
+  `).join("");
+  document.getElementById("problemStatement").value = p.aim.problemStatement || "";
+  document.getElementById("aimIndicator").value = p.aim.indicator || "";
+  document.getElementById("aimPopulation").value = p.aim.population || "";
+  document.getElementById("aimBaseline").value = p.aim.baseline ?? "";
+  document.getElementById("aimTarget").value = p.aim.target ?? "";
+  document.getElementById("aimStart").value = p.aim.start || "";
+  document.getElementById("aimEnd").value = p.aim.end || "";
+  renderAimPreview();
+}
+function addLitRow() { currentProject().literature.push({ study: "", setting: "", rate: "", barriers: "", relevance: "" }); saveState(); renderAimAndLit(); }
+function updateAim() {
+  const p = currentProject();
+  p.aim.indicator = document.getElementById("aimIndicator").value;
+  p.aim.population = document.getElementById("aimPopulation").value;
+  p.aim.baseline = document.getElementById("aimBaseline").value;
+  p.aim.target = document.getElementById("aimTarget").value;
+  p.aim.start = document.getElementById("aimStart").value;
+  p.aim.end = document.getElementById("aimEnd").value;
+  saveState(); renderAimPreview(); renderDriverDiagram(); renderRunChart();
+}
+function getSmartAimSentence() {
+  const p = currentProject();
+  return `SMART Aim Statement: We, the ${p.org.name || "[Facility Name]"} QI Team, aim to improve ${p.aim.indicator || "[Target Indicator]"} from ${p.aim.baseline !== "" ? p.aim.baseline + "%" : "[Baseline %]"} to ${p.aim.target !== "" ? p.aim.target + "%" : "[Target %]"} among ${p.aim.population || "[Target Population]"} from ${p.aim.start || "[Start Date]"} to ${p.aim.end || "[End Date]"}.`;
+}
+function renderAimPreview() { document.getElementById("smartAimPreview").textContent = getSmartAimSentence(); }
+
+/* TAB 4: FISHBONE & RCA */
+function renderRca() {
+  const p = currentProject();
+  const domains = ["Staff / People", "Leadership / Governance", "System / Process", "Equipment / Supplies"];
+  const scored = p.rca.map((r, i) => {
+    const imp = Number(r.impact), ease = Number(r.ease);
+    const total = (imp >= 1 && imp <= 3 && ease >= 1 && ease <= 3) ? imp + ease : null;
+    return { ...r, i, total };
+  });
+  const valid = scored.filter(s => s.total !== null).map(s => s.total).sort((a, b) => b - a);
+  document.getElementById("rcaBody").innerHTML = scored.map((r, i) => {
+    const rank = r.total !== null ? valid.indexOf(r.total) + 1 : null;
+    let quad = `<span class="badge b-gray">Pending</span>`;
+    if (r.total === 6) quad = `<span class="badge b-green">Quick Win (6/6)</span>`;
+    else if (r.total === 5) quad = `<span class="badge b-amber">High Priority (5/6)</span>`;
+    else if (r.total !== null) quad = `<span class="badge b-blue">Secondary (${r.total}/6)</span>`;
+    return `
+      <tr>
+        <td class="center"><strong>${i + 1}</strong></td>
+        <td><select class="cell-select" onchange="updateArr('rca',${i},'domain',this.value)">${domains.map(d => `<option value="${d}" ${r.domain === d ? "selected" : ""}>${d}</option>`).join("")}</select></td>
+        <td><input type="text" value="${esc(r.cause)}" oninput="updateArr('rca',${i},'cause',this.value)" /></td>
+        <td><input type="text" value="${esc(r.detail)}" oninput="updateArr('rca',${i},'detail',this.value)" /></td>
+        <td class="center"><input type="number" min="1" max="3" value="${esc(r.impact)}" style="text-align:center" oninput="updateArr('rca',${i},'impact',this.value)" /></td>
+        <td class="center"><input type="number" min="1" max="3" value="${esc(r.ease)}" style="text-align:center" oninput="updateArr('rca',${i},'ease',this.value)" /></td>
+        <td class="center"><strong>${r.total !== null ? r.total + "/6" : "â€”"}</strong></td>
+        <td class="center"><strong>${rank !== null ? "#" + rank : "â€”"}</strong></td>
+        <td class="center">${quad}</td>
+        <td class="center no-print"><button class="btn-sm" onclick="removeArr('rca',${i})">&times;</button></td>
+      </tr>
+    `;
+  }).join("");
+  renderFishboneSvg("fishboneContainer");
+}
+function addRcaRow() { currentProject().rca.push({ domain: "System / Process", cause: "", detail: "", impact: "", ease: "" }); saveState(); renderRca(); }
+
+function renderFishboneSvg(targetId) {
+  const p = currentProject();
+  const byDom = {
+    "Staff / People": p.rca.filter(r => r.domain === "Staff / People" && r.cause.trim()),
+    "Leadership / Governance": p.rca.filter(r => r.domain === "Leadership / Governance" && r.cause.trim()),
+    "System / Process": p.rca.filter(r => r.domain === "System / Process" && r.cause.trim()),
+    "Equipment / Supplies": p.rca.filter(r => r.domain === "Equipment / Supplies" && r.cause.trim())
+  };
+  const effectText = p.aim.indicator ? ("Gap: " + p.aim.indicator) : "Prioritized Quality Gap";
+  document.getElementById(targetId).innerHTML = `
+    <svg viewBox="0 0 960 350" width="100%" style="max-width:960px;display:block;margin:0 auto">
+      <line x1="40" y1="175" x2="735" y2="175" stroke="#154CDD" stroke-width="4" />
+      <rect x="40" y="14" width="220" height="28" rx="6" fill="#154CDD" /><text x="150" y="32" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">STAFF / PEOPLE</text>
+      <line x1="150" y1="42" x2="270" y2="175" stroke="#154CDD" stroke-width="2.5" />
+      ${[0,1,2].map(idx => `<text x="44" y="${66 + idx * 24}" font-size="11.5" fill="${byDom["Staff / People"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["Staff / People"][idx]?.cause || "[Add Staff root cause]")).slice(0,36))}</text>`).join("")}
+      <rect x="365" y="14" width="240" height="28" rx="6" fill="#154CDD" /><text x="485" y="32" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">LEADERSHIP / GOVERNANCE</text>
+      <line x1="485" y1="42" x2="605" y2="175" stroke="#154CDD" stroke-width="2.5" />
+      ${[0,1,2].map(idx => `<text x="368" y="${66 + idx * 24}" font-size="11.5" fill="${byDom["Leadership / Governance"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["Leadership / Governance"][idx]?.cause || "[Add Leadership cause]")).slice(0,36))}</text>`).join("")}
+      <rect x="40" y="308" width="220" height="28" rx="6" fill="#154CDD" /><text x="150" y="326" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">SYSTEM / PROCESS</text>
+      <line x1="150" y1="308" x2="270" y2="175" stroke="#154CDD" stroke-width="2.5" />
+      ${[0,1,2].map(idx => `<text x="44" y="${242 + idx * 24}" font-size="11.5" fill="${byDom["System / Process"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["System / Process"][idx]?.cause || "[Add System cause]")).slice(0,36))}</text>`).join("")}
+      <rect x="365" y="308" width="240" height="28" rx="6" fill="#154CDD" /><text x="485" y="326" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">EQUIPMENT / SUPPLIES</text>
+      <line x1="485" y1="308" x2="605" y2="175" stroke="#154CDD" stroke-width="2.5" />
+      ${[0,1,2].map(idx => `<text x="368" y="${242 + idx * 24}" font-size="11.5" fill="${byDom["Equipment / Supplies"][idx] ? "#0F172A" : "#94A3B8"}" font-weight="600">${esc(("â€¢ " + (byDom["Equipment / Supplies"][idx]?.cause || "[Add Equipment cause]")).slice(0,36))}</text>`).join("")}
+      <rect x="745" y="120" width="195" height="110" rx="10" fill="#154CDD" />
+      <text x="842" y="152" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">PROBLEM / EFFECT</text>
+      <text x="842" y="178" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${esc(effectText.slice(0, 26))}</text>
+      <text x="842" y="198" text-anchor="middle" fill="#E0E7FF" font-size="11">${esc(effectText.slice(26, 54))}</text>
+    </svg>
+  `;
+}
+
+/* TAB 5: DRIVER DIAGRAM & CHANGE IDEAS */
+function renderDriverDiagram() {
+  const p = currentProject();
+  const activeDrivers = p.drivers.filter(d => d.primary || d.secondary || d.concepts);
+  const rows = activeDrivers.length > 0 ? activeDrivers : [{ primary: "[Primary Driver 1]", secondary: "[Secondary Driver]", concepts: "[Linked Change Concepts]" }];
+  document.getElementById("driverDiagramContainer").innerHTML = `
+    <div class="driver-grid">
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">SMART AIM</div><div class="drv-aim-card">${esc(getSmartAimSentence())}</div></div>
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">PRIMARY DRIVERS</div>${rows.map(r => `<div class="drv-node"><strong>${esc(r.primary || "â€”")}</strong></div>`).join("")}</div>
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">SECONDARY DRIVERS</div>${rows.map(r => `<div class="drv-node sec">${esc(r.secondary || "â€”")}</div>`).join("")}</div>
+      <div><div class="drv-col-hdr" style="margin-bottom:8px">CHANGE CONCEPTS</div>${rows.map(r => `<div class="drv-node chg">${esc(r.concepts || "â€”")}</div>`).join("")}</div>
+    </div>
+  `;
+  document.getElementById("driverInputBody").innerHTML = p.drivers.map((d, i) => `
+    <tr>
+      <td><input type="text" value="${esc(d.primary)}" oninput="updateArr('drivers',${i},'primary',this.value)" /></td>
+      <td><input type="text" value="${esc(d.secondary)}" oninput="updateArr('drivers',${i},'secondary',this.value)" /></td>
+      <td><input type="text" value="${esc(d.concepts)}" oninput="updateArr('drivers',${i},'concepts',this.value)" /></td>
+      <td class="center no-print"><button class="btn-sm" onclick="removeArr('drivers',${i})">&times;</button></td>
+    </tr>
+  `).join("");
+}
+function addDriverRow() { currentProject().drivers.push({ primary: "", secondary: "", concepts: "" }); saveState(); renderDriverDiagram(); }
+
+function renderChangeIdeas() {
+  const p = currentProject();
+  const scored = p.changeIdeas.map((c, i) => {
+    const vals = [c.eff, c.feas, c.cost, c.time].map(Number);
+    const total = vals.every(v => v >= 1 && v <= 3) ? vals.reduce((a, b) => a + b, 0) : null;
+    return { ...c, i, total };
+  });
+  const valid = scored.filter(s => s.total !== null).map(s => s.total).sort((a, b) => b - a);
+  document.getElementById("changeBody").innerHTML = scored.map((c, i) => {
+    const rank = c.total !== null ? valid.indexOf(c.total) + 1 : null;
+    let seq = `<span class="badge b-gray">Pending</span>`;
+    if (rank === 1) seq = `<span class="badge b-green">1st &rarr; PDSA Cycle 1</span>`;
+    else if (rank === 2) seq = `<span class="badge b-blue">2nd &rarr; PDSA Cycle 2</span>`;
+    else if (rank === 3) seq = `<span class="badge b-amber">3rd &rarr; PDSA Cycle 3</span>`;
+    else if (rank !== null) seq = `<span class="badge b-gray">Subsequent Cycle</span>`;
+    return `
+      <tr>
+        <td class="center"><strong>${i + 1}</strong></td>
+        <td><input type="text" value="${esc(c.idea)}" oninput="updateArr('changeIdeas',${i},'idea',this.value)" /></td>
+        <td><input type="text" value="${esc(c.driver)}" oninput="updateArr('changeIdeas',${i},'driver',this.value)" /></td>
+        ${["eff","feas","cost","time"].map(k => `<td class="center"><input type="number" min="1" max="3" value="${esc(c[k])}" style="text-align:center" oninput="updateArr('changeIdeas',${i},'${k}',this.value)" /></td>`).join("")}
+        <td class="center"><strong>${c.total !== null ? c.total + "/12" : "â€”"}</strong></td>
+        <td class="center"><strong>${rank !== null ? "#" + rank : "â€”"}</strong></td>
+        <td class="center">${seq}</td>
+        <td class="center no-print"><button class="btn-sm" onclick="removeArr('changeIdeas',${i})">&times;</button></td>
+      </tr>
+    `;
+  }).join("");
+  renderHorizontalBarChart("changeChartContainer", scored.filter(s => s.idea && s.total !== null).map(s => ({ label: s.idea, value: s.total, max: 12 })), "Score change ideas (1â€“3) above to display the ranking chart.");
+}
+function addChangeIdeaRow() { currentProject().changeIdeas.push({ idea: "", driver: "", eff: "", feas: "", cost: "", time: "" }); saveState(); renderChangeIdeas(); }
+
+/* TAB 6: MEASURES & OP DEF */
+function renderMeasuresAndOpDefs() {
+  const p = currentProject();
+  document.getElementById("measureBody").innerHTML = p.measures.map((m, i) => `
+    <tr>
+      <td><input type="text" value="${esc(m.type)}" oninput="updateArr('measures',${i},'type',this.value)" /></td>
+      <td><input type="text" value="${esc(m.name)}" oninput="updateArr('measures',${i},'name',this.value)" /></td>
+      <td><input type="text" value="${esc(m.num)}" oninput="updateArr('measures',${i},'num',this.value)" /></td>
+      <td><input type="text" value="${esc(m.den)}" oninput="updateArr('measures',${i},'den',this.value)" /></td>
+      <td><input type="text" value="${esc(m.link)}" oninput="updateArr('measures',${i},'link',this.value)" /></td>
+      <td><input type="text" value="${esc(m.freq)}" oninput="updateArr('measures',${i},'freq',this.value)" /></td>
+      <td><input type="text" value="${esc(m.source)}" oninput="updateArr('measures',${i},'source',this.value)" /></td>
+      <td><input type="text" value="${esc(m.owner)}" oninput="updateArr('measures',${i},'owner',this.value)" /></td>
+      <td class="center no-print"><button class="btn-sm" onclick="removeArr('measures',${i})">&times;</button></td>
+    </tr>
+  `).join("");
+  renderOpDefs();
+}
+function addMeasureRow() { currentProject().measures.push({ type: "6.4 Process Measure", name: "", num: "", den: "", link: "", freq: "Weekly", source: "", owner: "" }); saveState(); renderMeasuresAndOpDefs(); }
+
+function renderOpDefs() {
+  const p = currentProject();
+  document.getElementById("opDefBody").innerHTML = p.opDefs.map((o, i) => {
+    const aud = Number(o.audited), comp = Number(o.compliant);
+    const pct = (aud > 0 && o.compliant !== "") ? ((comp / aud) * 100).toFixed(1) + "%" : "â€”";
+    return `
+      <tr>
+        <td class="center"><strong>${i + 1}</strong></td>
+        <td><input type="text" value="${esc(o.item)}" oninput="updateArr('opDefs',${i},'item',this.value)" /></td>
+        <td><input type="text" value="${esc(o.standard)}" oninput="updateArr('opDefs',${i},'standard',this.value)" /></td>
+        <td><input type="text" value="${esc(o.domain)}" oninput="updateArr('opDefs',${i},'domain',this.value)" /></td>
+        <td class="center"><input type="number" min="0" value="${esc(o.audited)}" style="text-align:center" oninput="updateArr('opDefs',${i},'audited',this.value)" /></td>
+        <td class="center"><input type="number" min="0" value="${esc(o.compliant)}" style="text-align:center" oninput="updateArr('opDefs',${i},'compliant',this.value)" /></td>
+        <td class="center"><strong>${pct}</strong></td>
+        <td class="center no-print"><button class="btn-sm" onclick="removeArr('opDefs',${i})">&times;</button></td>
+      </tr>
+    `;
+  }).join("");
+}
+function addOpDefRow() { currentProject().opDefs.push({ item: "", standard: "", domain: "", audited: "", compliant: "" }); saveState(); renderOpDefs(); }
+
+/* TAB 7: PDSA CYCLES */
+function renderPdsa() {
+  const p = currentProject();
+  document.getElementById("pdsaContainer").innerHTML = p.pdsa.map((c, i) => `
+    <div style="border:1px solid #CBD5E1;border-radius:8px;padding:15px;margin-bottom:14px;background:#FFFFFF">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="color:#154CDD;font-size:0.98rem">${esc(c.cycle)}</strong>
+        <button class="btn-sm no-print" onclick="removeArr('pdsa',${i})">Remove Cycle</button>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-label">Plan: PDSA Aim &amp; Change Idea Tested</label><textarea oninput="currentProject().pdsa[${i}].aimIdea=this.value;scheduleSave()">${esc(c.aimIdea)}</textarea></div>
+        <div><label class="field-label">Plan: Action Plan (Who, What, When, Where)</label><textarea oninput="currentProject().pdsa[${i}].actionPlan=this.value;scheduleSave()">${esc(c.actionPlan)}</textarea></div>
+        <div><label class="field-label">Plan: Data Collection Plan</label><textarea oninput="currentProject().pdsa[${i}].dataPlan=this.value;scheduleSave()">${esc(c.dataPlan)}</textarea></div>
+        <div><label class="field-label">Plan: Explicit Prediction</label><textarea oninput="currentProject().pdsa[${i}].prediction=this.value;scheduleSave()">${esc(c.prediction)}</textarea></div>
+        <div><label class="field-label">Do: Execution Summary &amp; Observations</label><textarea oninput="currentProject().pdsa[${i}].doSummary=this.value;scheduleSave()">${esc(c.doSummary)}</textarea></div>
+        <div><label class="field-label">Study: Empirical Results &amp; Run-Chart Signal</label><textarea oninput="currentProject().pdsa[${i}].studyResults=this.value;scheduleSave()">${esc(c.studyResults)}</textarea></div>
+      </div>
+      <div style="margin-top:10px"><label class="field-label">Act: Decision (Adopt / Adapt / Abandon) &amp; Next Cycle Plan</label><input type="text" value="${esc(c.actDecision)}" oninput="currentProject().pdsa[${i}].actDecision=this.value;scheduleSave()" /></div>
+    </div>
+  `).join("");
+}
+function addPdsaCycle() {
+  currentProject().pdsa.push({ cycle: "PDSA Cycle " + (currentProject().pdsa.length + 1), aimIdea: "", actionPlan: "", dataPlan: "", prediction: "", doSummary: "", studyResults: "", actDecision: "" });
+  saveState(); renderPdsa();
+}
+
+/* TAB 8: RUN CHART & SEPARATE OUTCOME / PROCESS GRAPHS */
+function updateSpcConfig() {
+  const spc = currentProject().spc;
+  spc.direction = document.getElementById("spcDirection").value;
+  spc.shiftRule = Number(document.getElementById("spcShiftRule").value) || 6;
+  spc.trendRule = Number(document.getElementById("spcTrendRule").value) || 5;
+  spc.outLabel = document.getElementById("spcOutLabel").value || "Outcome Measure (%)";
+  spc.procLabel = document.getElementById("spcProcLabel").value || "Process Measure (%)";
+  spc.balLabel = document.getElementById("spcBalLabel").value || "Balancing Measure (%)";
+  saveState();
+  renderRunChart();
+}
+
+function addRunRow() {
+  const n = currentProject().spc.rows.length;
+  currentProject().spc.rows.push({ period: "Week " + n, stage: "", num: "", den: "", procNum: "", procDen: "", bal: "" });
+  saveState();
+  renderRunChart();
+}
+
+function updateRunCell(idx, key, val) {
+  currentProject().spc.rows[idx][key] = val;
+  scheduleSave();
+  refreshRunDerivedAndCharts();
+}
+
+function refreshRunDerivedAndCharts() {
+  const p = currentProject();
+  const spc = p.spc;
+  const targetVal = p.aim.target !== "" ? Number(p.aim.target) : null;
+  const outRawPts = spc.rows.map(r => ({
+    label: r.period,
+    stage: r.stage,
+    value: (r.num !== "" && r.den !== "" && Number(r.den) > 0) ? (Number(r.num) / Number(r.den)) * 100 : null
+  }));
+  const procRawPts = spc.rows.map(r => ({
+    label: r.period,
+    stage: r.stage,
+    value: (r.procNum !== "" && r.procDen !== "" && Number(r.procDen) > 0) ? (Number(r.procNum) / Number(r.procDen)) * 100 : null
+  }));
+  const outAnalysis = analyzeSpcSeries(outRawPts, {
+    direction: spc.direction,
+    shiftRule: spc.shiftRule,
+    trendRule: spc.trendRule,
+    hasBaseline: true
+  });
+  const procAnalysis = analyzeSpcSeries(procRawPts, {
+    direction: spc.direction,
+    shiftRule: spc.shiftRule,
+    trendRule: spc.trendRule,
+    hasBaseline: true
+  });
+
+  renderSingleRunChartSvg("outcomeChartContainer", outAnalysis.points, outAnalysis.median, targetVal, "#154CDD", spc.outLabel || "Outcome Measure (%)");
+  renderSingleRunChartSvg("processChartContainer", procAnalysis.points, procAnalysis.median, targetVal, "#0D9488", spc.procLabel || "Process Measure (%)");
+  drawCombinedRunChartSvg(spc.rows, outAnalysis.points, procAnalysis.points, outAnalysis.median, targetVal, spc);
+
+  const trs = document.querySelectorAll("#runTableBody tr");
+  spc.rows.forEach((r, i) => {
+    const tr = trs[i];
+    if (!tr) return;
+    const oPt = outAnalysis.points[i];
+    const pPt = procAnalysis.points[i];
+    let sigBadge = `<span class="badge b-gray">${oPt.signal}</span>`;
+    if (oPt.signal.includes("SHIFT")) sigBadge = `<span class="badge b-green">${oPt.signal}</span>`;
+    else if (oPt.signal.includes("TREND")) sigBadge = `<span class="badge b-blue">${oPt.signal}</span>`;
+    else if (oPt.signal.includes("TOO")) sigBadge = `<span class="badge b-red">${oPt.signal}</span>`;
+    const runsBadge = i === 0 ? "â€”" : (outAnalysis.runsFlag === "too_few" ? '<span class="badge b-red">Too Few Runs</span>' : (outAnalysis.runsFlag === "too_many" ? '<span class="badge b-amber">Too Many Runs</span>' : `<span class="badge b-gray">${outAnalysis.runCount} runs</span>`));
+
+    tr.cells[4].innerHTML = `<strong>${oPt.value !== null ? oPt.value.toFixed(1) + "%" : "â€”"}</strong>`;
+    tr.cells[7].innerHTML = `<strong style="color:#0D9488">${pPt.value !== null ? pPt.value.toFixed(1) + "%" : "â€”"}</strong>`;
+    tr.cells[9].textContent = i === 0 ? "â€”" : oPt.shiftRun;
+    tr.cells[10].textContent = i === 0 ? "â€”" : oPt.trendRun;
+    tr.cells[11].innerHTML = i === 0 ? "Baseline" : (oPt.isAstro ? '<span class="badge b-red">Astronomical!</span>' : "Normal");
+    tr.cells[12].innerHTML = runsBadge;
+    tr.cells[13].innerHTML = sigBadge;
+  });
+
+  const baseRate = outAnalysis.points[0]?.value ?? (p.aim.baseline !== "" ? Number(p.aim.baseline) : null);
+  const latestOut = [...outAnalysis.points].reverse().find(r => r.value !== null)?.value ?? null;
+  const latestProc = [...procAnalysis.points].reverse().find(r => r.value !== null)?.value ?? null;
+  document.getElementById("spcKpiRow").innerHTML = `
+    <div class="kpi-box">
+      <div class="kpi-label">Outcome Rate (Latest)</div>
+      <div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-sub">Baseline: ${baseRate !== null ? baseRate.toFixed(1) + "%" : "â€”"} | Median: ${outAnalysis.median !== null ? outAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#0D9488">
+      <div class="kpi-label">Process Rate (Latest)</div>
+      <div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-sub">Median: ${procAnalysis.median !== null ? procAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Shift / Trend / Astronomical</div>
+      <div class="kpi-value" style="font-size:1.05rem;margin-top:8px">
+        ${outAnalysis.maxShift >= spc.shiftRule ? '<span class="badge b-green">SHIFT</span> ' : ''}
+        ${outAnalysis.maxTrend >= spc.trendRule ? '<span class="badge b-blue">TREND</span> ' : ''}
+        ${outAnalysis.astroCount > 0 ? '<span class="badge b-red">ASTRONOMICAL</span> ' : ''}
+        ${(outAnalysis.maxShift < spc.shiftRule && outAnalysis.maxTrend < spc.trendRule && outAnalysis.astroCount === 0) ? '<span class="badge b-gray">Common Cause</span>' : ''}
+      </div>
+      <div class="kpi-sub">Max Shift: ${outAnalysis.maxShift} | Max Trend: ${outAnalysis.maxTrend} | Astro: ${outAnalysis.astroCount}</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#D97706">
+      <div class="kpi-label">Runs Test (Too Many / Too Few)</div>
+      <div class="kpi-value" style="font-size:0.98rem;margin-top:8px">
+        <span class="badge ${outAnalysis.runsFlag === 'too_few' || outAnalysis.runsFlag === 'too_many' ? 'b-red' : 'b-emerald'}">${esc(outAnalysis.runsStatus)}</span>
+      </div>
+      <div class="kpi-sub">IHI non-random oscillation / clustering check</div>
+    </div>
+  `;
+  document.getElementById("runsTestSummaryBox").innerHTML = `
+    <strong>IHI 4-Rule Special Cause Summary (Outcome Series):</strong>
+    <strong>1. Shift:</strong> ${outAnalysis.maxShift >= spc.shiftRule ? `Detected (${outAnalysis.maxShift} consecutive points favorable to median)` : `Not detected (max ${outAnalysis.maxShift}/${spc.shiftRule})`} &bull;
+    <strong>2. Trend:</strong> ${outAnalysis.maxTrend >= spc.trendRule ? `Detected (${outAnalysis.maxTrend} consecutive improving points)` : `Not detected (max ${outAnalysis.maxTrend}/${spc.trendRule})`} &bull;
+    <strong>3. Astronomical Point:</strong> ${outAnalysis.astroCount > 0 ? `${outAnalysis.astroCount} point(s) beyond Â±2.5Ïƒ` : `None`} &bull;
+    <strong>4. Number of Runs (Too Many / Too Few):</strong> ${esc(outAnalysis.runsStatus)}.
+  `;
+}
+
+function removeRunRow(idx) {
+  if (idx === 0) return;
+  currentProject().spc.rows.splice(idx, 1);
+  saveState();
+  renderRunChart();
+}
+
+function median(arr) {
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 !== 0 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+function stdDev(arr) {
+  if (arr.length < 2) return 0;
+  const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+  return Math.sqrt(arr.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (arr.length - 1));
+}
+
+function renderSingleRunChartSvg(containerId, pts, medVal, targetVal, lineColor, seriesTitle) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const valid = pts.filter(p => p.value !== null && !isNaN(p.value));
+  if (!valid.length) {
+    container.innerHTML = `<div style="text-align:center;color:#64748B;padding:28px;font-size:0.86rem">Enter Numerator and Denominator values for <strong>${esc(seriesTitle)}</strong> in the table below to display this graph.</div>`;
+    return;
+  }
+  const W = 620, H = 285, padL = 52, padR = 22, padT = 32, padB = 54;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = pts.length;
+  const xStep = n > 1 ? plotW / (n - 1) : plotW / 2;
+  const xOf = idx => padL + (n > 1 ? idx * xStep : plotW / 2);
+  const yOf = pct => padT + plotH - (Math.min(100, Math.max(0, pct)) / 100) * plotH;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto">`;
+  [0, 25, 50, 75, 100].forEach(tick => {
+    const y = yOf(tick);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3" />
+            <text x="${padL - 7}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#475569">${tick}%</text>`;
+  });
+
+  if (targetVal !== null && !isNaN(targetVal)) {
+    const ty = yOf(targetVal);
+    svg += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#0F172A" stroke-width="1.6" stroke-dasharray="5,4" />`;
+  }
+  if (medVal !== null && n > 1) {
+    const my = yOf(medVal);
+    svg += `<line x1="${xOf(1)}" y1="${my}" x2="${xOf(n - 1)}" y2="${my}" stroke="#D97706" stroke-width="2" />`;
+  }
+
+  const linePts = pts.map((r, i) => r.value !== null ? `${xOf(i)},${yOf(r.value)}` : null).filter(Boolean);
+  if (linePts.length > 1) {
+    svg += `<polyline fill="none" stroke="${lineColor}" stroke-width="2.8" points="${linePts.join(" ")}" />`;
+  }
+
+  pts.forEach((r, i) => {
+    const x = xOf(i);
+    svg += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" font-size="9.5" fill="#334155" transform="rotate(-22 ${x} ${padT + plotH + 18})">${esc(r.label)}</text>`;
+    if (r.value !== null) {
+      const y = yOf(r.value);
+      svg += `<circle cx="${x}" cy="${y}" r="4.8" fill="${r.isAstro ? "#B91C1C" : lineColor}" stroke="#fff" stroke-width="1.4" />
+              <text x="${x}" y="${y - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${r.value.toFixed(0)}%</text>`;
+    }
+  });
+
+  svg += `
+    <g transform="translate(${padL}, 10)">
+      <circle cx="5" cy="5" r="4.5" fill="${lineColor}" /><text x="14" y="9" font-size="10.5" font-weight="700" fill="#0F172A">${esc(seriesTitle)}</text>
+      <line x1="230" y1="5" x2="252" y2="5" stroke="#D97706" stroke-width="2" /><text x="257" y="9" font-size="10.5" font-weight="700" fill="#92400E">Median (${medVal !== null ? medVal.toFixed(1) + "%" : "â€”"})</text>
+    </g>
+  </svg>`;
+  container.innerHTML = svg;
+}
+
+function renderRunChart() {
+  const p = currentProject();
+  const spc = p.spc;
+  document.getElementById("spcDirection").value = spc.direction || "higher";
+  document.getElementById("spcShiftRule").value = spc.shiftRule || 6;
+  document.getElementById("spcTrendRule").value = spc.trendRule || 5;
+  document.getElementById("spcOutLabel").value = spc.outLabel || "Outcome Measure (%)";
+  document.getElementById("spcProcLabel").value = spc.procLabel || "Process Measure (%)";
+  document.getElementById("spcBalLabel").value = spc.balLabel || "Balancing Measure (%)";
+
+  document.getElementById("outcomeGraphTitle").textContent = "8.1A Outcome Measure: " + (spc.outLabel || "Outcome Measure (%)");
+  document.getElementById("processGraphTitle").textContent = "8.1B Process Measure: " + (spc.procLabel || "Process Measure (%)");
+
+  const targetVal = p.aim.target !== "" ? Number(p.aim.target) : null;
+
+  const outRawPts = spc.rows.map(r => ({
+    label: r.period,
+    stage: r.stage,
+    value: (r.num !== "" && r.den !== "" && Number(r.den) > 0) ? (Number(r.num) / Number(r.den)) * 100 : null
+  }));
+  const procRawPts = spc.rows.map(r => ({
+    label: r.period,
+    stage: r.stage,
+    value: (r.procNum !== "" && r.procDen !== "" && Number(r.procDen) > 0) ? (Number(r.procNum) / Number(r.procDen)) * 100 : null
+  }));
+
+  const outAnalysis = analyzeSpcSeries(outRawPts, {
+    direction: spc.direction,
+    shiftRule: spc.shiftRule,
+    trendRule: spc.trendRule,
+    hasBaseline: true
+  });
+  const procAnalysis = analyzeSpcSeries(procRawPts, {
+    direction: spc.direction,
+    shiftRule: spc.shiftRule,
+    trendRule: spc.trendRule,
+    hasBaseline: true
+  });
+
+  renderSingleRunChartSvg("outcomeChartContainer", outAnalysis.points, outAnalysis.median, targetVal, "#154CDD", spc.outLabel || "Outcome Measure (%)");
+  renderSingleRunChartSvg("processChartContainer", procAnalysis.points, procAnalysis.median, targetVal, "#0D9488", spc.procLabel || "Process Measure (%)");
+
+  const baseRate = outAnalysis.points[0]?.value ?? (p.aim.baseline !== "" ? Number(p.aim.baseline) : null);
+  const latestOut = [...outAnalysis.points].reverse().find(r => r.value !== null)?.value ?? null;
+  const latestProc = [...procAnalysis.points].reverse().find(r => r.value !== null)?.value ?? null;
+
+  document.getElementById("spcKpiRow").innerHTML = `
+    <div class="kpi-box">
+      <div class="kpi-label">Outcome Rate (Latest)</div>
+      <div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-sub">Baseline: ${baseRate !== null ? baseRate.toFixed(1) + "%" : "â€”"} | Median: ${outAnalysis.median !== null ? outAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#0D9488">
+      <div class="kpi-label">Process Rate (Latest)</div>
+      <div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "â€”"}</div>
+      <div class="kpi-sub">Median: ${procAnalysis.median !== null ? procAnalysis.median.toFixed(1) + "%" : "â€”"}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Shift / Trend / Astronomical</div>
+      <div class="kpi-value" style="font-size:1.05rem;margin-top:8px">
+        ${outAnalysis.maxShift >= spc.shiftRule ? '<span class="badge b-green">SHIFT</span> ' : ''}
+        ${outAnalysis.maxTrend >= spc.trendRule ? '<span class="badge b-blue">TREND</span> ' : ''}
+        ${outAnalysis.astroCount > 0 ? '<span class="badge b-red">ASTRONOMICAL</span> ' : ''}
+        ${(outAnalysis.maxShift < spc.shiftRule && outAnalysis.maxTrend < spc.trendRule && outAnalysis.astroCount === 0) ? '<span class="badge b-gray">Common Cause</span>' : ''}
+      </div>
+      <div class="kpi-sub">Max Shift: ${outAnalysis.maxShift} | Max Trend: ${outAnalysis.maxTrend} | Astro: ${outAnalysis.astroCount}</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#D97706">
+      <div class="kpi-label">Runs Test (Too Many / Too Few)</div>
+      <div class="kpi-value" style="font-size:0.98rem;margin-top:8px">
+        <span class="badge ${outAnalysis.runsFlag === 'too_few' || outAnalysis.runsFlag === 'too_many' ? 'b-red' : 'b-emerald'}">${esc(outAnalysis.runsStatus)}</span>
+      </div>
+      <div class="kpi-sub">IHI non-random oscillation / clustering check</div>
+    </div>
+  `;
+
+  document.getElementById("runsTestSummaryBox").innerHTML = `
+    <strong>IHI 4-Rule Special Cause Summary (Outcome Series):</strong>
+    <strong>1. Shift:</strong> ${outAnalysis.maxShift >= spc.shiftRule ? `Detected (${outAnalysis.maxShift} consecutive points favorable to median)` : `Not detected (max ${outAnalysis.maxShift}/${spc.shiftRule})`} &bull;
+    <strong>2. Trend:</strong> ${outAnalysis.maxTrend >= spc.trendRule ? `Detected (${outAnalysis.maxTrend} consecutive improving points)` : `Not detected (max ${outAnalysis.maxTrend}/${spc.trendRule})`} &bull;
+    <strong>3. Astronomical Point:</strong> ${outAnalysis.astroCount > 0 ? `${outAnalysis.astroCount} point(s) beyond Â±2.5Ïƒ` : `None`} &bull;
+    <strong>4. Number of Runs (Too Many / Too Few):</strong> ${esc(outAnalysis.runsStatus)}.
+  `;
+
+  document.getElementById("runTableBody").innerHTML = spc.rows.map((r, i) => {
+    const oPt = outAnalysis.points[i];
+    const pPt = procAnalysis.points[i];
+    let sigBadge = `<span class="badge b-gray">${oPt.signal}</span>`;
+    if (oPt.signal.includes("SHIFT")) sigBadge = `<span class="badge b-green">${oPt.signal}</span>`;
+    else if (oPt.signal.includes("TREND")) sigBadge = `<span class="badge b-blue">${oPt.signal}</span>`;
+    else if (oPt.signal.includes("TOO")) sigBadge = `<span class="badge b-red">${oPt.signal}</span>`;
+
+    const runsBadge = i === 0 ? "â€”" : (outAnalysis.runsFlag === "too_few" ? '<span class="badge b-red">Too Few Runs</span>' : (outAnalysis.runsFlag === "too_many" ? '<span class="badge b-amber">Too Many Runs</span>' : `<span class="badge b-gray">${outAnalysis.runCount} runs</span>`));
+
+    return `
+      <tr>
+        <td><input type="text" value="${esc(r.period)}" oninput="updateRunCell(${i},'period',this.value)" /></td>
+        <td><input type="text" value="${esc(r.stage)}" oninput="updateRunCell(${i},'stage',this.value)" /></td>
+        <td class="center"><input type="number" min="0" value="${esc(r.num)}" style="text-align:center" oninput="updateRunCell(${i},'num',this.value)" /></td>
+        <td class="center"><input type="number" min="0" value="${esc(r.den)}" style="text-align:center" oninput="updateRunCell(${i},'den',this.value)" /></td>
+        <td class="center"><strong>${oPt.value !== null ? oPt.value.toFixed(1) + "%" : "â€”"}</strong></td>
+        <td class="center"><input type="number" min="0" value="${esc(r.procNum)}" style="text-align:center" oninput="updateRunCell(${i},'procNum',this.value)" /></td>
+        <td class="center"><input type="number" min="0" value="${esc(r.procDen)}" style="text-align:center" oninput="updateRunCell(${i},'procDen',this.value)" /></td>
+        <td class="center"><strong style="color:#0D9488">${pPt.value !== null ? pPt.value.toFixed(1) + "%" : "â€”"}</strong></td>
+        <td class="center"><input type="number" min="0" max="100" step="0.1" value="${esc(r.bal)}" style="text-align:center" oninput="updateRunCell(${i},'bal',this.value)" /></td>
+        <td class="center">${i === 0 ? "â€”" : oPt.shiftRun}</td>
+        <td class="center">${i === 0 ? "â€”" : oPt.trendRun}</td>
+        <td class="center">${i === 0 ? "Baseline" : (oPt.isAstro ? '<span class="badge b-red">Astronomical!</span>' : "Normal")}</td>
+        <td class="center">${runsBadge}</td>
+        <td class="center">${sigBadge}</td>
+        <td class="center no-print"><button class="btn-sm" onclick="removeRunRow(${i})">&times;</button></td>
+      </tr>
+    `;
+  }).join("");
+
+  drawCombinedRunChartSvg(spc.rows, outAnalysis.points, procAnalysis.points, outAnalysis.median, targetVal, spc);
+}
+
+function drawCombinedRunChartSvg(rawRows, outPts, procPts, medVal, targetVal, spc) {
+  const validPts = outPts.filter(r => r.value !== null);
+  const container = document.getElementById("runChartContainer");
+  if (!validPts.length) {
+    container.innerHTML = `<div style="text-align:center;color:#64748B;padding:30px">Enter Numerator and Denominator values below to plot the combined overlay chart.</div>`;
+    return;
+  }
+  const W = 980, H = 350, padL = 62, padR = 30, padT = 36, padB = 60;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = rawRows.length;
+  const xStep = n > 1 ? plotW / (n - 1) : plotW / 2;
+  const xOf = idx => padL + (n > 1 ? idx * xStep : plotW / 2);
+  const yOf = pct => padT + plotH - (Math.min(100, Math.max(0, pct)) / 100) * plotH;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto">`;
+  [0, 20, 40, 60, 80, 100].forEach(tick => {
+    const y = yOf(tick);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#475569">${tick}%</text>`;
+  });
+
+  if (targetVal !== null && !isNaN(targetVal)) {
+    svg += `<line x1="${padL}" y1="${yOf(targetVal)}" x2="${W - padR}" y2="${yOf(targetVal)}" stroke="#0F172A" stroke-width="1.8" stroke-dasharray="6,4" />`;
+  }
+  if (medVal !== null && n > 1) {
+    svg += `<line x1="${xOf(1)}" y1="${yOf(medVal)}" x2="${xOf(n - 1)}" y2="${yOf(medVal)}" stroke="#D97706" stroke-width="2.2" />`;
+  }
+
+  const balLine = rawRows.map((r, i) => r.bal !== "" ? `${xOf(i)},${yOf(Number(r.bal))}` : null).filter(Boolean);
+  if (balLine.length > 1) svg += `<polyline fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3" points="${balLine.join(" ")}" />`;
+
+  const procLine = procPts.map((r, i) => r.value !== null ? `${xOf(i)},${yOf(r.value)}` : null).filter(Boolean);
+  if (procLine.length > 1) svg += `<polyline fill="none" stroke="#0D9488" stroke-width="2.5" points="${procLine.join(" ")}" />`;
+
+  const outLine = outPts.map((r, i) => r.value !== null ? `${xOf(i)},${yOf(r.value)}` : null).filter(Boolean);
+  if (outLine.length > 1) svg += `<polyline fill="none" stroke="#154CDD" stroke-width="3" points="${outLine.join(" ")}" />`;
+
+  rawRows.forEach((r, i) => {
+    const x = xOf(i);
+    svg += `<text x="${x}" y="${padT + plotH + 20}" text-anchor="middle" font-size="10.5" fill="#334155" transform="rotate(-18 ${x} ${padT + plotH + 20})">${esc(r.period)}</text>`;
+    if (procPts[i].value !== null) {
+      svg += `<rect x="${x - 4}" y="${yOf(procPts[i].value) - 4}" width="8" height="8" fill="#0D9488" />`;
+    }
+    if (outPts[i].value !== null) {
+      const y = yOf(outPts[i].value);
+      svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${outPts[i].isAstro ? "#B91C1C" : "#154CDD"}" stroke="#fff" stroke-width="1.5" />
+              <text x="${x}" y="${y - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">${outPts[i].value.toFixed(0)}%</text>`;
+    }
+  });
+
+  svg += `
+    <g transform="translate(${padL}, 10)">
+      <circle cx="6" cy="6" r="5" fill="#154CDD" /><text x="16" y="10" font-size="11" font-weight="700" fill="#0F172A">${esc(spc.outLabel || "Outcome Rate")}</text>
+      <rect x="210" y="2" width="8" height="8" fill="#0D9488" /><text x="224" y="10" font-size="11" font-weight="700" fill="#0D9488">${esc(spc.procLabel || "Process Rate")}</text>
+      <line x1="420" y1="6" x2="444" y2="6" stroke="#D97706" stroke-width="2.5" /><text x="450" y="10" font-size="11" font-weight="700" fill="#92400E">Outcome Median</text>
+      <line x1="570" y1="6" x2="594" y2="6" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3" /><text x="600" y="10" font-size="11" font-weight="600" fill="#475569">${esc(spc.balLabel || "Balancing")}</text>
+    </g>
+  </svg>`;
+  container.innerHTML = svg;
+}
+
+/* TAB 8.2: SPC ALONE (STANDALONE WORKBENCH) */
+function updateSpcAloneMeta() {
+  const sa = currentProject().spcStandalone;
+  sa.title = document.getElementById("spcAloneTitle").value;
+  sa.direction = document.getElementById("spcAloneDir").value;
+  sa.shiftRule = Number(document.getElementById("spcAloneShift").value) || 6;
+  sa.trendRule = Number(document.getElementById("spcAloneTrend").value) || 5;
+  saveState();
+  renderSpcAlone();
+}
+
+function addStandaloneSpcRow() {
+  const sa = currentProject().spcStandalone;
+  sa.rows.push({ label: "Pt " + (sa.rows.length + 1), phase: "Intervention", num: "", den: "" });
+  saveState();
+  renderSpcAlone();
+}
+
+function updateStandaloneCell(idx, key, val) {
+  currentProject().spcStandalone.rows[idx][key] = val;
+  saveState();
+  renderSpcAlone();
+}
+
+function removeStandaloneRow(idx) {
+  currentProject().spcStandalone.rows.splice(idx, 1);
+  saveState();
+  renderSpcAlone();
+}
+
+function loadSampleStandaloneSpc() {
+  currentProject().spcStandalone.rows = [
+    { label: "Jan", phase: "Baseline", num: 14, den: 35 },
+    { label: "Feb", phase: "Baseline", num: 15, den: 35 },
+    { label: "Mar", phase: "Baseline", num: 13, den: 35 },
+    { label: "Apr", phase: "PDSA 1", num: 20, den: 35 },
+    { label: "May", phase: "PDSA 1", num: 22, den: 35 },
+    { label: "Jun", phase: "PDSA 1", num: 24, den: 35 },
+    { label: "Jul", phase: "PDSA 2", num: 27, den: 35 },
+    { label: "Aug", phase: "PDSA 2", num: 29, den: 35 },
+    { label: "Sep", phase: "PDSA 2", num: 30, den: 35 },
+    { label: "Oct", phase: "Sustainment", num: 31, den: 35 },
+    { label: "Nov", phase: "Sustainment", num: 32, den: 35 },
+    { label: "Dec", phase: "Sustainment", num: 33, den: 35 }
+  ];
+  saveState();
+  renderSpcAlone();
+}
+
+function renderSpcAlone() {
+  const p = currentProject();
+  const sa = p.spcStandalone;
+  const sourceMode = document.getElementById("spcStandaloneSource").value;
+  const chartType = document.getElementById("spcChartType").value;
+
+  document.getElementById("spcAloneTitle").value = sa.title || "Standalone SPC Indicator Series";
+  document.getElementById("spcAloneDir").value = sa.direction || "higher";
+  document.getElementById("spcAloneShift").value = sa.shiftRule || 6;
+  document.getElementById("spcAloneTrend").value = sa.trendRule || 5;
+
+  let rawSeries = [];
+  if (sourceMode === "outcome") {
+    rawSeries = p.spc.rows.map(r => ({
+      label: r.period,
+      phase: r.stage,
+      num: r.num,
+      den: r.den,
+      value: (r.num !== "" && r.den !== "" && Number(r.den) > 0) ? (Number(r.num) / Number(r.den)) * 100 : null
+    }));
+  } else if (sourceMode === "process") {
+    rawSeries = p.spc.rows.map(r => ({
+      label: r.period,
+      phase: r.stage,
+      num: r.procNum,
+      den: r.procDen,
+      value: (r.procNum !== "" && r.procDen !== "" && Number(r.procDen) > 0) ? (Number(r.procNum) / Number(r.procDen)) * 100 : null
+    }));
+  } else {
+    rawSeries = sa.rows.map(r => {
+      const hasDen = r.den !== "" && Number(r.den) > 0;
+      const val = r.num !== "" ? (hasDen ? (Number(r.num) / Number(r.den)) * 100 : Number(r.num)) : null;
+      return { ...r, value: val };
+    });
+  }
+
+  document.getElementById("spcAloneCustomTableWrap").style.display = sourceMode === "custom" ? "block" : "none";
+
+  const analysis = analyzeSpcSeries(rawSeries, {
+    direction: sa.direction,
+    shiftRule: sa.shiftRule,
+    trendRule: sa.trendRule,
+    hasBaseline: false
+  });
+
+  const centerLine = chartType === "run" ? analysis.median : analysis.mean;
+  const ucl = centerLine !== null ? centerLine + 3 * (analysis.xmrSigma || analysis.sd) : null;
+  const lcl = centerLine !== null ? Math.max(0, centerLine - 3 * (analysis.xmrSigma || analysis.sd)) : null;
+
+  document.getElementById("spcAloneKpis").innerHTML = `
+    <div class="kpi-box">
+      <div class="kpi-label">Center Line (${chartType === "run" ? "Median" : "Mean"})</div>
+      <div class="kpi-value">${centerLine !== null ? centerLine.toFixed(1) : "â€”"}</div>
+      <div class="kpi-sub">Total valid points: ${analysis.nonMedianCount}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Control Limits (Â±3Ïƒ)</div>
+      <div class="kpi-value" style="font-size:1.15rem;margin-top:8px">${lcl !== null ? lcl.toFixed(1) + " â€“ " + ucl.toFixed(1) : "â€”"}</div>
+      <div class="kpi-sub">LCL to UCL range</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Shift / Trend / Astronomical</div>
+      <div class="kpi-value" style="font-size:1.05rem;margin-top:8px">
+        ${analysis.maxShift >= sa.shiftRule ? '<span class="badge b-green">SHIFT</span> ' : ''}
+        ${analysis.maxTrend >= sa.trendRule ? '<span class="badge b-blue">TREND</span> ' : ''}
+        ${analysis.astroCount > 0 ? '<span class="badge b-red">ASTRO</span> ' : ''}
+        ${(analysis.maxShift < sa.shiftRule && analysis.maxTrend < sa.trendRule && analysis.astroCount === 0) ? '<span class="badge b-gray">In Control</span>' : ''}
+      </div>
+      <div class="kpi-sub">Shift: ${analysis.maxShift}/${sa.shiftRule} | Trend: ${analysis.maxTrend}/${sa.trendRule}</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#D97706">
+      <div class="kpi-label">Runs Test (Too Many / Too Few)</div>
+      <div class="kpi-value" style="font-size:0.95rem;margin-top:8px">
+        <span class="badge ${analysis.runsFlag === 'too_few' || analysis.runsFlag === 'too_many' ? 'b-red' : 'b-emerald'}">${esc(analysis.runsStatus)}</span>
+      </div>
+      <div class="kpi-sub">Runs across center line: ${analysis.runCount}</div>
+    </div>
+  `;
+
+  document.getElementById("spcAloneRuleBox").innerHTML = `
+    <strong>IHI 4 Special-Cause Rules Evaluation:</strong>
+    (1) <strong>Shift</strong> (&ge;${sa.shiftRule} consecutive points on favorable side of center line): <strong>${analysis.maxShift >= sa.shiftRule ? "YES (" + analysis.maxShift + ")" : "No (" + analysis.maxShift + ")"}</strong> &bull;
+    (2) <strong>Trend</strong> (&ge;${sa.trendRule} consecutive points steadily increasing/decreasing): <strong>${analysis.maxTrend >= sa.trendRule ? "YES (" + analysis.maxTrend + ")" : "No (" + analysis.maxTrend + ")"}</strong> &bull;
+    (3) <strong>Astronomical Point</strong> (outlier beyond Â±2.5Ïƒ/3Ïƒ): <strong>${analysis.astroCount} detected</strong> &bull;
+    (4) <strong>Too Many or Too Few Runs</strong> (oscillation vs clustering around median): <strong>${esc(analysis.runsStatus)}</strong>.
+  `;
+
+  if (sourceMode === "custom") {
+    document.getElementById("spcAloneTableBody").innerHTML = sa.rows.map((r, i) => {
+      const pt = analysis.points[i];
+      return `
+        <tr>
+          <td class="center"><strong>${i + 1}</strong></td>
+          <td><input type="text" value="${esc(r.label)}" oninput="updateStandaloneCell(${i},'label',this.value)" /></td>
+          <td><input type="text" value="${esc(r.phase)}" oninput="updateStandaloneCell(${i},'phase',this.value)" /></td>
+          <td class="center"><input type="number" value="${esc(r.num)}" style="text-align:center" oninput="updateStandaloneCell(${i},'num',this.value)" /></td>
+          <td class="center"><input type="number" value="${esc(r.den)}" style="text-align:center" oninput="updateStandaloneCell(${i},'den',this.value)" /></td>
+          <td class="center"><strong>${pt.value !== null ? pt.value.toFixed(1) : "â€”"}</strong></td>
+          <td class="center">${centerLine !== null ? centerLine.toFixed(1) : "â€”"}</td>
+          <td class="center">${lcl !== null ? lcl.toFixed(1) + " / " + ucl.toFixed(1) : "â€”"}</td>
+          <td class="center">${pt.shiftRun}</td>
+          <td class="center">${pt.trendRun}</td>
+          <td class="center">${pt.isAstro ? '<span class="badge b-red">Yes</span>' : 'No'}</td>
+          <td class="center">${analysis.runsFlag === 'too_few' ? '<span class="badge b-red">Too Few</span>' : (analysis.runsFlag === 'too_many' ? '<span class="badge b-amber">Too Many</span>' : 'Normal')}</td>
+          <td class="center"><span class="badge ${pt.signal !== 'Common Cause' ? 'b-green' : 'b-gray'}">${pt.signal}</span></td>
+          <td class="center no-print"><button class="btn-sm" onclick="removeStandaloneRow(${i})">&times;</button></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  /* Draw Standalone SPC SVG */
+  const box = document.getElementById("spcAloneChartBox");
+  const valid = analysis.points.filter(pt => pt.value !== null);
+  if (!valid.length) {
+    box.innerHTML = `<div style="text-align:center;color:#64748B;padding:30px">No numeric data points in selected series.</div>`;
+    return;
+  }
+  const vals = valid.map(v => v.value);
+  const maxY = Math.max(100, ...vals, ucl || 0);
+  const minY = Math.min(0, ...vals, lcl || 0);
+  const spanY = (maxY - minY) || 1;
+
+  const W = 980, H = 350, padL = 62, padR = 30, padT = 36, padB = 58;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = analysis.points.length;
+  const xStep = n > 1 ? plotW / (n - 1) : plotW / 2;
+  const xOf = idx => padL + (n > 1 ? idx * xStep : plotW / 2);
+  const yOf = val => padT + plotH - ((val - minY) / spanY) * plotH;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto">`;
+  for (let k = 0; k <= 5; k++) {
+    const v = minY + (spanY * k) / 5;
+    const y = yOf(v);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#475569">${v.toFixed(0)}</text>`;
+  }
+
+  if (chartType !== "run" && ucl !== null && lcl !== null) {
+    svg += `<line x1="${padL}" y1="${yOf(ucl)}" x2="${W - padR}" y2="${yOf(ucl)}" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="6,4" />
+            <text x="${W - padR - 4}" y="${yOf(ucl) - 5}" text-anchor="end" font-size="10" font-weight="700" fill="#B91C1C">UCL (${ucl.toFixed(1)})</text>
+            <line x1="${padL}" y1="${yOf(lcl)}" x2="${W - padR}" y2="${yOf(lcl)}" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="6,4" />
+            <text x="${W - padR - 4}" y="${yOf(lcl) + 12}" text-anchor="end" font-size="10" font-weight="700" fill="#B91C1C">LCL (${lcl.toFixed(1)})</text>`;
+  }
+
+  if (centerLine !== null) {
+    svg += `<line x1="${padL}" y1="${yOf(centerLine)}" x2="${W - padR}" y2="${yOf(centerLine)}" stroke="#D97706" stroke-width="2.2" />`;
+  }
+
+  const ptsLine = analysis.points.map((pt, i) => pt.value !== null ? `${xOf(i)},${yOf(pt.value)}` : null).filter(Boolean);
+  if (ptsLine.length > 1) svg += `<polyline fill="none" stroke="#154CDD" stroke-width="3" points="${ptsLine.join(" ")}" />`;
+
+  analysis.points.forEach((pt, i) => {
+    const x = xOf(i);
+    svg += `<text x="${x}" y="${padT + plotH + 20}" text-anchor="middle" font-size="10.5" fill="#334155" transform="rotate(-18 ${x} ${padT + plotH + 20})">${esc(pt.label)}</text>`;
+    if (pt.value !== null) {
+      const y = yOf(pt.value);
+      svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${pt.isAstro ? "#B91C1C" : "#154CDD"}" stroke="#fff" stroke-width="1.5" />
+              <text x="${x}" y="${y - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">${pt.value.toFixed(1)}</text>`;
+    }
+  });
+
+  svg += `
+    <g transform="translate(${padL}, 10)">
+      <circle cx="6" cy="6" r="5" fill="#154CDD" /><text x="16" y="10" font-size="11" font-weight="700" fill="#0F172A">${esc(sa.title || "SPC Series")}</text>
+      <line x1="270" y1="6" x2="294" y2="6" stroke="#D97706" stroke-width="2.5" /><text x="300" y="10" font-size="11" font-weight="700" fill="#92400E">Center Line (${centerLine !== null ? centerLine.toFixed(1) : "â€”"})</text>
+    </g>
+  </svg>`;
+  box.innerHTML = svg;
+}
+
+/* TAB 9: ACTION TRACKER */
+function renderActionTracker() {
+  const p = currentProject();
+  if (!Array.isArray(p.actions)) p.actions = [];
+  const filterVal = document.getElementById("actionFilterStatus")?.value || "ALL";
+  const total = p.actions.length;
+  const done = p.actions.filter(a => a.status === "Completed").length;
+  const inProg = p.actions.filter(a => a.status === "In Progress").length;
+  const delayed = p.actions.filter(a => a.status === "Delayed / Blocked").length;
+  const avg = total ? Math.round(p.actions.reduce((acc, a) => acc + (Number(a.progress) || 0), 0) / total) : 0;
+
+  document.getElementById("actionKpiRow").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">Total Action Items</div><div class="kpi-value">${total}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Completed</div><div class="kpi-value" style="color:#15803D">${done}</div></div>
+    <div class="kpi-box"><div class="kpi-label">In Progress / Delayed</div><div class="kpi-value">${inProg} / <span style="color:#B91C1C">${delayed}</span></div></div>
+    <div class="kpi-box"><div class="kpi-label">Mean Execution Progress</div><div class="kpi-value">${avg}%</div></div>
+  `;
+
+  const statuses = ["Not Started", "In Progress", "Completed", "Delayed / Blocked"];
+  document.getElementById("actionBody").innerHTML = p.actions.map((act, i) => {
+    if (filterVal !== "ALL" && act.status !== filterVal) return "";
+    return `
+      <tr>
+        <td class="center"><strong>${i + 1}</strong></td>
+        <td><input type="text" value="${esc(act.task)}" oninput="updateActionCell(${i},'task',this.value)" /></td>
+        <td><input type="text" value="${esc(act.linkedIdea)}" oninput="updateActionCell(${i},'linkedIdea',this.value)" /></td>
+        <td><input type="text" value="${esc(act.owner)}" oninput="updateActionCell(${i},'owner',this.value)" /></td>
+        <td><input type="date" value="${esc(act.startDate)}" oninput="updateActionCell(${i},'startDate',this.value)" /></td>
+        <td><input type="date" value="${esc(act.dueDate)}" oninput="updateActionCell(${i},'dueDate',this.value)" /></td>
+        <td><select class="cell-select" onchange="updateActionStatus(${i}, this.value)">${statuses.map(st => `<option value="${st}" ${act.status === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
+        <td class="center"><input type="number" min="0" max="100" value="${esc(act.progress ?? 0)}" style="text-align:center" oninput="updateActionCell(${i},'progress',this.value)" /></td>
+        <td><input type="text" value="${esc(act.notes)}" oninput="updateActionCell(${i},'notes',this.value)" /></td>
+        <td class="center no-print"><button class="btn-sm" onclick="removeArr('actions',${i})">&times;</button></td>
+      </tr>
+    `;
+  }).join("");
+}
+function addActionRow() { currentProject().actions.push({ task: "", linkedIdea: "PDSA Cycle 1", owner: "", startDate: new Date().toISOString().slice(0, 10), dueDate: "", status: "Not Started", progress: 0, notes: "" }); saveState(); renderActionTracker(); }
+function updateActionCell(idx, key, val) { currentProject().actions[idx][key] = val; saveState(); if (key === "progress") renderActionTracker(); }
+function updateActionStatus(idx, st) { const act = currentProject().actions[idx]; act.status = st; if (st === "Completed") act.progress = 100; saveState(); renderActionTracker(); }
+
+/* TAB 10: REPORT MODULE */
+function renderReportModule() {
+  const p = currentProject();
+  const outRaw = p.spc.rows.map(r => ({
+    label: r.period,
+    stage: r.stage,
+    value: (r.num !== "" && r.den !== "" && Number(r.den) > 0) ? (Number(r.num) / Number(r.den)) * 100 : null
+  }));
+  const procRaw = p.spc.rows.map(r => ({
+    label: r.period,
+    stage: r.stage,
+    value: (r.procNum !== "" && r.procDen !== "" && Number(r.procDen) > 0) ? (Number(r.procNum) / Number(r.procDen)) * 100 : null
+  }));
+  const outAn = analyzeSpcSeries(outRaw, { direction: p.spc.direction, shiftRule: p.spc.shiftRule, trendRule: p.spc.trendRule, hasBaseline: true });
+  const procAn = analyzeSpcSeries(procRaw, { direction: p.spc.direction, shiftRule: p.spc.shiftRule, trendRule: p.spc.trendRule, hasBaseline: true });
+
+  const baseVal = outAn.points[0]?.value ?? (p.aim.baseline !== "" ? Number(p.aim.baseline) : null);
+  const latestOut = [...outAn.points].reverse().find(x => x.value !== null)?.value ?? null;
+  const latestProc = [...procAn.points].reverse().find(x => x.value !== null)?.value ?? null;
+  const doneActions = (p.actions || []).filter(a => a.status === "Completed").length;
+
+  document.getElementById("reportOutputContainer").innerHTML = `
+    <div class="report-banner">
+      <h2>${esc(p.title || "Quality Improvement Project Report")}</h2>
+      <p>${esc(p.org.name || "Health Facility")} &bull; ${esc(p.org.location || "Location")} &bull; Generated on ${new Date().toLocaleDateString()}</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:20px">
+      <div class="kpi-box"><div class="kpi-label">Baseline Outcome</div><div class="kpi-value">${baseVal !== null ? baseVal.toFixed(1) + "%" : "â€”"}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Latest Outcome</div><div class="kpi-value">${latestOut !== null ? latestOut.toFixed(1) + "%" : "â€”"}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Latest Process Rate</div><div class="kpi-value" style="color:#0D9488">${latestProc !== null ? latestProc.toFixed(1) + "%" : "â€”"}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Actions Completed</div><div class="kpi-value">${doneActions} / ${(p.actions || []).length}</div></div>
+    </div>
+
+    <div class="report-sec">
+      <h3>1. Facility Profile &amp; QI Team</h3>
+      <p><strong>Facility:</strong> ${esc(p.org.name || "â€”")} | <strong>Location:</strong> ${esc(p.org.location || "â€”")} | <strong>Catchment:</strong> ${esc(p.org.catchment || "â€”")}</p>
+      <p><strong>Service Scope &amp; Volume:</strong> ${esc(p.org.scope || "â€”")} (${esc(p.org.volume || "â€”")})</p>
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Profession</th><th>Position</th><th>QI Role</th><th>Responsibilities</th></tr></thead>
+        <tbody>
+          ${(p.team || []).filter(m => m.name).map((m, i) => `<tr><td>${i+1}</td><td>${esc(m.name)}</td><td>${esc(m.profession)}</td><td>${esc(m.position)}</td><td>${esc(m.qiRole)}</td><td>${esc(m.resp)}</td></tr>`).join("") || '<tr><td colspan="6">No team members entered.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-sec">
+      <h3>2. Problem Statement &amp; SMART Aim</h3>
+      <p>${esc(p.aim.problemStatement || "No problem statement entered.")}</p>
+      <div class="smart-aim-banner">${esc(getSmartAimSentence())}</div>
+    </div>
+
+    <div class="report-sec">
+      <h3>3. Root Cause Analysis &amp; Change Ideas</h3>
+      <table>
+        <thead><tr><th>Domain</th><th>Root Cause</th><th>Verification</th><th>Impact</th><th>Ease</th><th>Total (/6)</th></tr></thead>
+        <tbody>
+          ${(p.rca || []).filter(r => r.cause).map(r => `<tr><td>${esc(r.domain)}</td><td>${esc(r.cause)}</td><td>${esc(r.detail)}</td><td>${esc(r.impact)}</td><td>${esc(r.ease)}</td><td><strong>${(Number(r.impact||0)+Number(r.ease||0))}/6</strong></td></tr>`).join("") || '<tr><td colspan="6">No root causes entered.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-sec">
+      <h3>4. Family of Measures</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Indicator</th><th>Numerator</th><th>Denominator</th><th>Frequency</th><th>Owner</th></tr></thead>
+        <tbody>
+          ${(p.measures || []).filter(m => m.name).map(m => `<tr><td>${esc(m.type)}</td><td>${esc(m.name)}</td><td>${esc(m.num)}</td><td>${esc(m.den)}</td><td>${esc(m.freq)}</td><td>${esc(m.owner)}</td></tr>`).join("") || '<tr><td colspan="6">No measures defined.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-sec">
+      <h3>5. PDSA Testing Cycles</h3>
+      ${(p.pdsa || []).filter(c => c.aimIdea || c.doSummary).map(c => `
+        <div style="border:1px solid #CBD5E1;border-radius:6px;padding:12px;margin-bottom:10px">
+          <strong>${esc(c.cycle)}:</strong> ${esc(c.aimIdea)}<br/>
+          <strong>Do:</strong> ${esc(c.doSummary)} | <strong>Study:</strong> ${esc(c.studyResults)} | <strong>Act:</strong> <strong>${esc(c.actDecision)}</strong>
+        </div>
+      `).join("") || '<p>No PDSA cycles documented yet.</p>'}
+    </div>
+
+    <div class="report-sec">
+      <h3>6. Statistical Process Control (SPC) Summary &amp; Time-Series Data</h3>
+      <div class="spc-rule-callout" style="margin-bottom:12px">
+        <strong>Outcome SPC Diagnostics:</strong> Median = ${outAn.median !== null ? outAn.median.toFixed(1) + "%" : "â€”"} |
+        Max Shift = ${outAn.maxShift} | Max Trend = ${outAn.maxTrend} | Astronomical Points = ${outAn.astroCount} |
+        Runs Test = <strong>${esc(outAn.runsStatus)}</strong>.<br/>
+        <strong>Process SPC Diagnostics:</strong> Median = ${procAn.median !== null ? procAn.median.toFixed(1) + "%" : "â€”"} |
+        Max Shift = ${procAn.maxShift} | Max Trend = ${procAn.maxTrend} | Runs Test = <strong>${esc(procAn.runsStatus)}</strong>.
+      </div>
+      <table>
+        <thead><tr><th>Period</th><th>PDSA Stage</th><th>Outcome %</th><th>Process %</th><th>Balancing %</th><th>Shift</th><th>Trend</th><th>Signal</th></tr></thead>
+        <tbody>
+          ${p.spc.rows.map((r, i) => `
+            <tr>
+              <td>${esc(r.period)}</td>
+              <td>${esc(r.stage)}</td>
+              <td><strong>${outAn.points[i].value !== null ? outAn.points[i].value.toFixed(1) + "%" : "â€”"}</strong></td>
+              <td>${procAn.points[i].value !== null ? procAn.points[i].value.toFixed(1) + "%" : "â€”"}</td>
+              <td>${r.bal !== "" ? r.bal + "%" : "â€”"}</td>
+              <td>${i === 0 ? "â€”" : outAn.points[i].shiftRun}</td>
+              <td>${i === 0 ? "â€”" : outAn.points[i].trendRun}</td>
+              <td>${esc(outAn.points[i].signal)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-sec">
+      <h3>7. Action Tracker Status</h3>
+      <table>
+        <thead><tr><th>Action Item</th><th>Owner</th><th>Due Date</th><th>Status</th><th>Progress</th></tr></thead>
+        <tbody>
+          ${(p.actions || []).filter(a => a.task).map(a => `<tr><td>${esc(a.task)}</td><td>${esc(a.owner)}</td><td>${esc(a.dueDate)}</td><td>${esc(a.status)}</td><td>${esc(a.progress)}%</td></tr>`).join("") || '<tr><td colspan="5">No actions recorded.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function downloadReportWordHtml() {
+  const reportHtml = document.getElementById("reportOutputContainer").innerHTML;
+  const fullDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>QIP Report</title><style>body{font-family:Arial,sans-serif;line-height:1.45;color:#0f172a}table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#154CDD;color:#fff}.report-banner{background:#154CDD;color:#fff;padding:16px}</style></head><body>${reportHtml}</body></html>`;
+  const blob = new Blob([fullDoc], { type: "application/msword;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (currentProject().title || "QIP_Report").replace(/[^a-z0-9_-]/gi, "_") + "_Report.doc";
+  a.click();
+}
+
+function copyReportPlainText() {
+  const txt = document.getElementById("reportOutputContainer").innerText;
+  navigator.clipboard.writeText(txt).then(() => alert("Full QIP report copied to clipboard."));
+}
+
+/* QIP_BACKEND_READ_ONLY_INTEGRATION_V1 */
+
+const QIP_API_BASE = "http://127.0.0.1:8000/api/qip/projects";
+
+async function qipApiGet(url) {
+  const token = sessionStorage.getItem("qip_access_token");
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      "Accept": "application/json",
+      ...(token ? { "Authorization": "Bearer " + token } : {})
+    }
+  });
+
+  if (response.status === 401) {
+    qipLogout();
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+
+  if (!response.ok) {
+    throw new Error("API request failed: HTTP " + response.status + " â€” " + url);
+  }
+
+  return response.json();
+}
+
+function qipMapTeamRecords(records) {
+  return [...records]
+    .sort((a, b) => Number(a.id) - Number(b.id))
+    .map(record => {
+      const c = record.content && typeof record.content === "object"
+        ? record.content : {};
+
+      return {
+        name: c.name || "",
+        profession: c.profession || "",
+        position: c.position || "",
+        qiRole: c.qiRole || "",
+        resp: c.resp || "",
+        _backendRecordId: record.id,
+        _backendContent: c
+      };
+    });
+}
+
+function qipMapRunChartRecords(records) {
+  return [...records]
+    .sort((a, b) => Number(a.id) - Number(b.id))
+    .map(record => {
+      const c = record.content && typeof record.content === "object"
+        ? record.content : {};
+
+      return {
+        period: String(c.period ?? ""),
+        stage: String(c.stage ?? ""),
+        num: String(c.num ?? ""),
+        den: String(c.den ?? ""),
+        procNum: String(c.procNum ?? ""),
+        procDen: String(c.procDen ?? ""),
+        bal: String(c.bal ?? ""),
+        _backendRecordId: record.id,
+        _backendContent: c
+      };
+    });
+}
+
+function qipBuildBackendProject(apiProject, teamRecords, chartRecords) {
+  const p = ensureProjectSchema({
+    ...blankProject(
+      "backend_project_" + apiProject.id,
+      apiProject.project_title
+    ),
+    _backendProjectId: Number(apiProject.id),
+    _backendSource: "FastAPI"
+  });
+
+  p.title = apiProject.project_title || p.title;
+
+  p.org.name = apiProject.health_facility || "";
+  p.aim.problemStatement = apiProject.problem_statement || "";
+  p.aim.population = apiProject.target_population || "";
+  p.aim.start = apiProject.start_date || "";
+  p.aim.end = apiProject.end_date || "";
+
+  // Preserve backend fields that do not have direct HTML form equivalents.
+  p.backendProjectFields = {
+    organization: apiProject.organization,
+    smart_aim: apiProject.smart_aim,
+    project_lead: apiProject.project_lead,
+    status: apiProject.status
+  };
+
+  if (teamRecords.length > 0) {
+    p.team = qipMapTeamRecords(teamRecords);
+  }
+
+  if (chartRecords.length > 0) {
+    p.spc.rows = qipMapRunChartRecords(chartRecords);
+  }
+
+  return p;
+}
+
+async function loadBackendProjectsReadOnly() {
+  try {
+    updateSaveBadge("Connecting to database...", false);
+
+    const apiProjects = await qipApiGet(QIP_API_BASE);
+
+    const backendProjects = await Promise.all(
+      apiProjects.map(async apiProject => {
+        const [teamRecords, chartRecords] = await Promise.all([
+          qipApiGet(
+            QIP_API_BASE + "/" + apiProject.id + "/modules/team"
+          ),
+          qipApiGet(
+            QIP_API_BASE + "/" + apiProject.id + "/modules/run-charts"
+          )
+        ]);
+
+        return qipBuildBackendProject(
+          apiProject,
+          teamRecords,
+          chartRecords
+        );
+      })
+    );
+
+    // Keep locally created projects. Replace only previously loaded API copies.
+    const localProjects = (state.projects || []).filter(p =>
+      !p._backendProjectId &&
+      !String(p.id).startsWith("backend_project_")
+    );
+
+    state.projects = [...localProjects, ...backendProjects];
+
+    // Initially display Project 1, whose imported Team and Run Chart records
+    // were already verified. All other projects remain available in the selector.
+    const preferredProject = backendProjects.find(
+      p => p._backendProjectId === 1
+    ) || backendProjects[0];
+
+    if (preferredProject) {
+      state.activeId = preferredProject.id;
+    }
+
+    renderAll();
+
+    updateSaveBadge(
+      "Backend connected â€¢ Read only",
+      false
+    );
+
+    console.info("QIP backend read-only connection successful.");
+    console.info("Projects loaded:", backendProjects.length);
+
+    backendProjects.forEach(p => {
+      console.info(
+        "Database project:",
+        p._backendProjectId,
+        p.title,
+        "| Team:",
+        p.team.length,
+        "| Run Charts:",
+        p.spc.rows.length
+      );
+    });
+
+  } catch (error) {
+    updateSaveBadge("Backend unavailable â€¢ Local mode", true);
+    console.error("QIP backend connection failed:", error);
+  }
+}
+
+/* END QIP_BACKEND_READ_ONLY_INTEGRATION_V1 */
+
+function renderProjectSelector() {
+  const sel = document.getElementById("projectSelect");
+  sel.innerHTML = state.projects.map(p => `<option value="${esc(p.id)}" ${p.id === state.activeId ? "selected" : ""}>${esc(p.title)}${p._backendProjectId ? " â€” DB #" + p._backendProjectId : ""}</option>`).join("");
+  const cur = currentProject();
+  document.getElementById("headerSubtitle").textContent = "";
+}
+
+function renderAll() {
+  renderProjectSelector();
+  renderTeamAndOrg();
+  renderProblems();
+  renderAimAndLit();
+  renderRca();
+  renderDriverDiagram();
+  renderChangeIdeas();
+  renderMeasuresAndOpDefs();
+  renderPdsa();
+  renderRunChart();
+  renderSpcAlone();
+  renderActionTracker();
+  renderReportModule();
+}
+
+loadState();
+renderAll();
+qipInitializeAuthentication();
+
+/* CSV EXPORT & IMPORT */
+document.getElementById('exportCsvBtn').addEventListener('click', function () {
+  const proj = currentProject();
+  const csvRows = [['Section', 'Item / Key', 'Field / Column', 'Value']];
+  function addCsvRow(section, item, field, val) {
+    csvRows.push([section, item, field, val].map(v => '"' + String(v == null ? '' : v).replace(/\r?\n|\r/g, ' ').trim().replace(/"/g, '""') + '"').join(','));
+  }
+  addCsvRow('Metadata', 'Project', 'title', proj.title || '');
+  Object.entries(proj.org || {}).forEach(([k, v]) => addCsvRow('Organization', 'Facility', k, v));
+  Object.entries(proj.aim || {}).forEach(([k, v]) => addCsvRow('SMART Aim', 'Aim', k, v));
+  [['Team', proj.team], ['Problems', proj.problems], ['Literature', proj.literature], ['Root Causes (RCA)', proj.rca], ['Drivers', proj.drivers], ['Change Ideas', proj.changeIdeas], ['Measures', proj.measures], ['Operational Definitions', proj.opDefs], ['PDSA Cycles', proj.pdsa], ['Action Tracker', proj.actions], ['Run Chart / SPC', proj.spc?.rows || []]].forEach(([secName, list]) => {
+    (list || []).forEach((entry, idx) => Object.entries(entry).forEach(([k, v]) => addCsvRow(secName, 'Row ' + (idx + 1), k, v)));
+  });
+  const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = (proj.title || 'QIP_Project').replace(/[^a-z0-9_-]/gi, '_') + '.csv';
+  link.click();
+});
+
+function parseCsvLine(line) {
+  const result = []; let cur = ''; let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQuotes = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { result.push(cur); cur = ''; }
+      else cur += ch;
+    }
+  }
+  result.push(cur);
+  return result;
+}
+
+const csvInput = document.getElementById('importCsvFile');
+document.getElementById('importCsvBtn').addEventListener('click', () => { csvInput.value = ''; csvInput.click(); });
+csvInput.addEventListener('change', function (event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    try {
+      const lines = String(e.target.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return;
+      const headers = parseCsvLine(lines[0]).map(h => h.trim());
+      if (headers[0] === 'Section' && headers[1] === 'Item / Key' && headers[2] === 'Field / Column') {
+        const imported = blankProject('qip_' + Date.now(), file.name.replace(/\.csv$/i, ''));
+        const sectionMap = { 'Team': 'team', 'Problems': 'problems', 'Literature': 'literature', 'Root Causes (RCA)': 'rca', 'Drivers': 'drivers', 'Change Ideas': 'changeIdeas', 'Measures': 'measures', 'Operational Definitions': 'opDefs', 'PDSA Cycles': 'pdsa', 'Action Tracker': 'actions' };
+        const tempArrays = {}, tempSpcRows = {};
+        for (let i = 1; i < lines.length; i++) {
+          const [sec, itemKey, field, val] = parseCsvLine(lines[i]);
+          if (sec === 'Metadata' && field === 'title' && val) imported.title = val;
+          else if (sec === 'Organization' && field) imported.org[field] = val || '';
+          else if (sec === 'SMART Aim' && field) imported.aim[field] = val || '';
+          else if (sec === 'Run Chart / SPC' && itemKey && field) {
+            const rIdx = (Number((itemKey.match(/(\d+)/) || [0,1])[1]) - 1);
+            if (!tempSpcRows[rIdx]) tempSpcRows[rIdx] = { period: '', stage: '', num: '', den: '', procNum: '', procDen: '', bal: '' };
+            tempSpcRows[rIdx][field] = val || '';
+          } else if (sectionMap[sec] && itemKey && field) {
+            const arrKey = sectionMap[sec];
+            const rIdx = (Number((itemKey.match(/(\d+)/) || [0,1])[1]) - 1);
+            if (!tempArrays[arrKey]) tempArrays[arrKey] = {};
+            if (!tempArrays[arrKey][rIdx]) tempArrays[arrKey][rIdx] = {};
+            tempArrays[arrKey][rIdx][field] = val || '';
+          }
+        }
+        Object.entries(tempArrays).forEach(([arrKey, rowMap]) => {
+          const indices = Object.keys(rowMap).map(Number).sort((a, b) => a - b);
+          if (indices.length > 0) imported[arrKey] = indices.map(idx => rowMap[idx]);
+        });
+        const spcIndices = Object.keys(tempSpcRows).map(Number).sort((a, b) => a - b);
+        if (spcIndices.length > 0) imported.spc.rows = spcIndices.map(idx => tempSpcRows[idx]);
+        const finalProj = ensureProjectSchema(imported);
+        state.projects.push(finalProj);
+        state.activeId = finalProj.id;
+        saveState(true);
+        renderAll();
+      }
+    } catch (err) { alert('Could not parse CSV file: ' + err.message); }
+  };
+  reader.readAsText(file);
+});
+
+// QIP AUTHENTICATION INTEGRATION
+const QIP_AUTH_BASE = "http://127.0.0.1:8000/api/auth";
+
+function qipShowLogin(message) {
+  document.body.classList.remove("authenticated");
+  const error = document.getElementById("qipLoginError");
+  if (error) error.textContent = message || "";
+  const button = document.getElementById("qipLoginButton");
+  if (button) { button.disabled = false; button.textContent = "Sign in"; }
+}
+
+function qipShowDashboard(user) {
+  document.body.classList.add("authenticated");
+  const label = document.getElementById("qipAuthUser");
+  if (label) label.textContent = user.username + " • " + user.role;
+}
+
+async function qipGetCurrentUser(token) {
+  const response = await fetch(QIP_AUTH_BASE + "/me", {
+    headers: { "Accept": "application/json", "Authorization": "Bearer " + token }
+  });
+  if (!response.ok) throw new Error("Authentication required");
+  return await response.json();
+}
+
+async function qipInitializeAuthentication() {
+  const token = sessionStorage.getItem("qip_access_token");
+  if (!token) { qipShowLogin(""); return; }
+  try {
+    const user = await qipGetCurrentUser(token);
+    qipShowDashboard(user);
+    await loadBackendProjectsReadOnly();
+  } catch (error) {
+    sessionStorage.removeItem("qip_access_token");
+    qipShowLogin("Your session expired. Please sign in again.");
+  }
+}
+
+async function qipLogin(event) {
+  event.preventDefault();
+  const username = document.getElementById("qipUsername").value.trim();
+  const password = document.getElementById("qipPassword").value;
+  const button = document.getElementById("qipLoginButton");
+  const errorBox = document.getElementById("qipLoginError");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  errorBox.textContent = "";
+
+  try {
+    const response = await fetch(QIP_AUTH_BASE + "/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    if (!response.ok) {
+      if (response.status === 401) throw new Error("Incorrect username or password.");
+      throw new Error("Sign-in service is unavailable. Please try again.");
+    }
+    const result = await response.json();
+    if (!result.access_token) throw new Error("Sign-in could not be completed.");
+    sessionStorage.setItem("qip_access_token", result.access_token);
+    document.getElementById("qipPassword").value = "";
+    const user = await qipGetCurrentUser(result.access_token);
+    qipShowDashboard(user);
+    await loadBackendProjectsReadOnly();
+  } catch (error) {
+    sessionStorage.removeItem("qip_access_token");
+    qipShowLogin(error.message || "Unable to sign in. Please try again.");
+  }
+}
+
+function qipLogout() {
+  sessionStorage.removeItem("qip_access_token");
+  const form = document.getElementById("qipLoginForm");
+  if (form) form.reset();
+  qipShowLogin("You have been signed out.");
+}
+
+document.getElementById("qipLoginForm").addEventListener("submit", qipLogin);
+// END QIP AUTHENTICATION INTEGRATION
+</script>
+</body>
+</html>
+
