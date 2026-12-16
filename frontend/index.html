@@ -2922,7 +2922,13 @@ function copyReportPlainText() {
 
 /* QIP_BACKEND_READ_ONLY_INTEGRATION_V1 */
 
-const QIP_API_BASE = "http://127.0.0.1:8000/api/qip/projects";
+const QIP_API_ORIGIN =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:8000"
+    : "https://YOUR-BACKEND.onrender.com";
+
+const QIP_API_BASE = QIP_API_ORIGIN + "/api/qip/projects";
 
 async function qipApiGet(url) {
   const token = sessionStorage.getItem("qip_access_token");
@@ -3211,7 +3217,7 @@ csvInput.addEventListener('change', function (event) {
 });
 
 // QIP AUTHENTICATION INTEGRATION
-const QIP_AUTH_BASE = "http://127.0.0.1:8000/api/auth";
+const QIP_AUTH_BASE = QIP_API_ORIGIN + "/api/auth";
 
 function qipShowLogin(message) {
   document.body.classList.remove("authenticated");
@@ -3293,4 +3299,5 @@ document.getElementById("qipLoginForm").addEventListener("submit", qipLogin);
 </script>
 </body>
 </html>
+
 
